@@ -675,3 +675,61 @@
 .gallery-grid figcaption {
   color: var(--ink);
 }
+
+/* --- field film: a vertical reel beside its note ------------------------- */
+.field-film {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: clamp(var(--sp-6), 5vw, 64px);
+  align-items: center;
+}
+
+.field-film-player {
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--shadow);
+}
+
+.field-film-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #000;
+}
+
+.field-film-text h3 {
+  margin-bottom: var(--sp-3);
+  color: var(--ink);
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.field-film-text > p:not(.campaign-date) {
+  max-width: 52ch;
+  margin-bottom: var(--sp-5);
+  color: var(--ink-body);
+}
+
+.field-film + .field-film {
+  margin-top: var(--sp-9);
+}
+
+@media (max-width: 720px) {
+  .field-film {
+    grid-template-columns: 1fr;
+  }
+
+  .field-film-player {
+    max-width: 340px;
+  }
+}
+
+@media print {
+  .field-film-player {
+    display: none;
+  }
+}
