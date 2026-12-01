@@ -71,7 +71,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  font-family: "Asap", system-ui, sans-serif;
+  font-family: "Montserrat", system-ui, sans-serif;
 }
 
 .tl-city {
@@ -374,7 +374,7 @@
 .fig-panel-plot :is(svg, figure) {
   background: transparent !important;
   color: var(--ink-body);
-  font-family: "Asap", system-ui, sans-serif;
+  font-family: "Montserrat", system-ui, sans-serif;
   max-width: 100%;
   height: auto;
 }
@@ -392,7 +392,7 @@
 /* Plot tooltips */
 .fig-panel-plot g[aria-label="tip"] text,
 .fig-panel-plot g[aria-label="tip"] tspan {
-  font-family: "Asap", system-ui, sans-serif;
+  font-family: "Montserrat", system-ui, sans-serif;
 }
 
 .fig-lab-legend {
@@ -512,7 +512,7 @@
 
 .chrono-plot :is(svg, figure) {
   background: transparent;
-  font-family: "Asap", system-ui, sans-serif;
+  font-family: "Montserrat", system-ui, sans-serif;
   max-width: 100%;
   height: auto;
 }
@@ -602,7 +602,7 @@
 
 .pop-legend :is(svg, figure) {
   background: transparent;
-  font-family: "Asap", system-ui, sans-serif;
+  font-family: "Montserrat", system-ui, sans-serif;
 }
 
 .pop-legend figure { margin: 0; }
@@ -779,7 +779,7 @@
 
 .pop-plot :is(svg, figure) {
   background: transparent;
-  font-family: "Asap", system-ui, sans-serif;
+  font-family: "Montserrat", system-ui, sans-serif;
   max-width: 100%;
   height: auto;
 }
@@ -812,7 +812,7 @@
 
 .onset-legend :is(svg, figure) {
   background: transparent;
-  font-family: "Asap", system-ui, sans-serif;
+  font-family: "Montserrat", system-ui, sans-serif;
 }
 .onset-legend figure { margin: 0; }
 
@@ -1210,7 +1210,7 @@
 
 .dmg-plot :is(svg, figure) {
   background: transparent;
-  font-family: "Asap", system-ui, sans-serif;
+  font-family: "Montserrat", system-ui, sans-serif;
   max-width: 100%;
   height: auto;
 }

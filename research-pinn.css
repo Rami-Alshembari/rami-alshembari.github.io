@@ -1,0 +1,212 @@
+/* Physics-informed neural networks — article-page extras.
+   Loads after styles.css + fieldwork.css + research.css. Adds:
+   - the CSS custom properties charts.js reads for its palette
+   - equation / parameter-line blocks
+   - the interactive-figure frame (mirrors .rfx on the Gaza page) */
+
+/* ---------------------------------------------------------------------------
+   Palette hooks for research/pinn/charts.js
+   charts.js reads these off :root and falls back to its own colours if absent.
+   Values match the figure-package light/dark palettes so the D3 charts sit in
+   the site's own light and dark themes.
+   --------------------------------------------------------------------------- */
+:root {
+  --ink-faint: #838f8a;
+  --physics: #135e78;
+  --physics-bg: #e4eef0;
+  --data: #a5403f;
+  --data-bg: #f4e4e3;
+  --gold: #8a5f1c;
+  --gold-bg: #f2e9d8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink-faint: #7c8a86;
+    --physics: #57c1c9;
+    --physics-bg: #14302f;
+    --data: #e28c89;
+    --data-bg: #331f1e;
+    --gold: #d6a44f;
+    --gold-bg: #2c2415;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ink-faint: #7c8a86;
+  --physics: #57c1c9;
+  --physics-bg: #14302f;
+  --data: #e28c89;
+  --data-bg: #331f1e;
+  --gold: #d6a44f;
+  --gold-bg: #2c2415;
+}
+
+/* ---------------------------------------------------------------------------
+   Equations and parameter lines
+   --------------------------------------------------------------------------- */
+.pinn-eq {
+  max-width: 72ch;
+  margin: var(--sp-5) 0;
+  padding: clamp(var(--sp-4), 3vw, var(--sp-5));
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent-dark);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.pinn-eq .katex-display {
+  margin: 0;
+  text-align: left;
+}
+
+.pinn-eq .katex {
+  font-size: 1.08em;
+  white-space: nowrap;
+}
+
+/* KaTeX renders most glyphs in currentColor; keep it readable in both themes */
+.pinn-eq .katex .mord,
+.pinn-eq .katex .mbin,
+.pinn-eq .katex .mrel,
+.pinn-eq .katex .mopen,
+.pinn-eq .katex .mclose,
+.pinn-eq .katex .mpunct,
+.pinn-eq .katex .mop {
+  color: var(--ink);
+}
+
+.research-prose .katex {
+  font-size: 1.02em;
+}
+
+.pinn-eq-note {
+  display: block;
+  max-width: 72ch;
+  margin: calc(var(--sp-5) * -0.5) 0 var(--sp-5);
+  color: var(--muted);
+  font-size: var(--fs-200);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.pinn-eq-note .katex {
+  font-size: 1em;
+  font-style: normal;
+}
+
+.pinn-specline {
+  max-width: 72ch;
+  margin: var(--sp-4) 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line-light);
+  border-radius: 4px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--fs-200);
+  letter-spacing: 0.01em;
+  line-height: 1.7;
+}
+
+/* inline code in prose */
+.research-prose code {
+  padding: 0.08em 0.36em;
+  border: 1px solid var(--line-light);
+  border-radius: 3px;
+  background: var(--panel-2);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Interactive-figure frame  (mirrors .rfx on the Gaza highlight)
+   --------------------------------------------------------------------------- */
+.rfig {
+  margin: var(--sp-8) 0;
+}
+
+.rfig-head {
+  margin: 0 0 var(--sp-2);
+  color: var(--ink);
+  font-size: var(--fs-600);
+  line-height: 1.35;
+}
+
+.rfig-head .figure-index {
+  display: block;
+  margin-bottom: var(--sp-1);
+}
+
+.rfig-head strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.rfig-intro {
+  max-width: 74ch;
+  margin: 0 0 var(--sp-4);
+  color: var(--ink-body);
+  font-size: var(--fs-400);
+  line-height: 1.62;
+}
+
+.rfig-sub {
+  margin: var(--sp-6) 0 var(--sp-2);
+  color: var(--ink);
+  font-size: var(--fs-500);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.rfig-stage {
+  padding: clamp(var(--sp-4), 3vw, var(--sp-6));
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: var(--shadow-rest);
+}
+
+.rfig-stage + .rfig-stage {
+  margin-top: var(--sp-4);
+}
+
+.rfig-stage [data-viz] {
+  width: 100%;
+  min-height: 60px;
+}
+
+.rfig figcaption {
+  margin-top: var(--sp-3);
+  max-width: 74ch;
+  color: var(--muted);
+  font-size: var(--fs-200);
+  line-height: 1.55;
+}
+
+.rfig figcaption strong {
+  color: var(--ink-soft);
+}
+
+.fig-fallback {
+  margin: 0;
+  padding: var(--sp-5);
+  color: var(--muted);
+  font-size: var(--fs-300);
+  text-align: center;
+}
+
+/* Static PNG/GIF fallback figures reuse .research-figure from research.css */
+.research-figure img.pinn-gif {
+  background: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .pinn-eq {
+    font-size: var(--fs-200);
+  }
+}

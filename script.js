@@ -149,3 +149,120 @@ if (sectionTargets.length) {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
 })();
+
+/* ---------------------------------------------------------------------------
+   Top bar menu (small screens)
+   --------------------------------------------------------------------------- */
+(() => {
+  const bar = document.querySelector('.site-nav');
+  const toggle = bar?.querySelector('.menu-toggle');
+  if (!toggle) return;
+
+  const setOpen = (open) => {
+    bar.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+
+  toggle.addEventListener('click', () => setOpen(!bar.classList.contains('is-open')));
+  bar.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && bar.classList.contains('is-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!bar.contains(e.target)) setOpen(false);
+  });
+})();
+
+/* ---------------------------------------------------------------------------
+   Home-page carousel
+   The stylesheet owns every transition; this only moves .is-active between
+   slides and keeps the "next" tag in step.
+   --------------------------------------------------------------------------- */
+(() => {
+  const hero = document.querySelector('[data-hero]');
+  if (!hero) return;
+
+  const slides = [...hero.querySelectorAll('.slide')];
+  if (slides.length < 2) return;
+
+  const tagLabel = hero.querySelector('[data-hero-tag-label]');
+  const tagNum = hero.querySelector('[data-hero-tag-num]');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const INTERVAL = 7000;
+  const two = (n) => String(n + 1).padStart(2, '0');
+
+  let index = Math.max(0, slides.findIndex((s) => s.classList.contains('is-active')));
+  let timer = null;
+  let leaveTimer = null;
+  let held = false;
+
+  const syncTag = () => {
+    const next = (index + 1) % slides.length;
+    if (tagLabel) tagLabel.textContent = slides[next].dataset.label || '';
+    if (tagNum) tagNum.textContent = two(next);
+  };
+
+  const schedule = () => {
+    window.clearTimeout(timer);
+    if (held || still.matches || document.hidden) return;
+    timer = window.setTimeout(() => go(index + 1), INTERVAL);
+  };
+
+  function go(target) {
+    const next = (target + slides.length) % slides.length;
+    if (next === index) return;
+
+    const leaving = slides[index];
+    slides.forEach((s) => s.classList.remove('is-leaving'));
+    leaving.classList.remove('is-active');
+    leaving.classList.add('is-leaving');
+    leaving.setAttribute('aria-hidden', 'true');
+
+    slides[next].classList.add('is-active');
+    slides[next].removeAttribute('aria-hidden');
+    index = next;
+    syncTag();
+
+    window.clearTimeout(leaveTimer);
+    leaveTimer = window.setTimeout(() => leaving.classList.remove('is-leaving'), 1000);
+    schedule();
+  }
+
+  slides.forEach((s, i) => i !== index && s.setAttribute('aria-hidden', 'true'));
+  // Later slides load lazily; fetch them once the first has had its moment.
+  window.addEventListener('load', () => {
+    slides.forEach((s) => s.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; }));
+  });
+
+  hero.querySelector('[data-hero-next]')?.addEventListener('click', () => go(index + 1));
+  hero.querySelector('[data-hero-prev]')?.addEventListener('click', () => go(index - 1));
+  hero.querySelector('[data-hero-tag]')?.addEventListener('click', () => go(index + 1));
+
+  hero.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') go(index + 1);
+    if (e.key === 'ArrowLeft') go(index - 1);
+  });
+
+  const hold = (state) => () => { held = state; schedule(); };
+  hero.addEventListener('pointerenter', hold(true));
+  hero.addEventListener('pointerleave', hold(false));
+  hero.addEventListener('focusin', hold(true));
+  hero.addEventListener('focusout', hold(false));
+  document.addEventListener('visibilitychange', schedule);
+
+  // Swipe on touch screens.
+  let startX = null;
+  hero.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 48) go(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  syncTag();
+  schedule();
+})();

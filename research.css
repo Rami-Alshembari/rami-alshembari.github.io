@@ -36,7 +36,7 @@
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--surface);
   box-shadow: var(--shadow-rest);
   color: inherit;
@@ -238,7 +238,7 @@
   gap: 1px;
   margin: 0 0 var(--sp-6);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--line);
   overflow: hidden;
 }
@@ -280,7 +280,7 @@
 .research-figure {
   margin: var(--sp-8) 0;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--surface);
   box-shadow: var(--shadow-rest);
@@ -360,7 +360,7 @@
   padding: clamp(var(--sp-5), 3vw, var(--sp-6));
   border: 1px solid var(--tag-line);
   border-left: 3px solid var(--magma);
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--magma-soft);
 }
 
@@ -393,7 +393,7 @@
   margin: var(--sp-6) 0;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .research-table {
@@ -439,7 +439,7 @@
   margin: var(--sp-6) 0 0;
   padding: var(--sp-5);
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--panel);
   color: var(--muted);
   font-size: var(--fs-300);
@@ -493,7 +493,7 @@
   margin: var(--sp-7) 0;
   padding: clamp(var(--sp-4), 3vw, var(--sp-6));
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--panel);
 }
 

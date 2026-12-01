@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js');</script>
+  <script>(function(){var p=location.pathname,n=p;if(p.slice(-11)==='/index.html')n=p.slice(0,-10);else if(p.slice(-5)==='.html')n=p.slice(0,-5);if(n!==p)history.replaceState(null,'',n+location.search+location.hash);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A neural network can be trained on the equations a system obeys, not only on measurements of it. A worked tour of physics-informed neural networks across four problems of rising difficulty: a damped oscillator, two CFD flows past a Darcy porous zone, and an aquifer characterisation, each checked against a numerical solve or a published benchmark.">
+  <meta name="author" content="Rami Alshembari">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" type="image/png" href="RA__.png">
+  <link rel="canonical" href="https://rami-alshembari.github.io/research-pinn">
+  <meta property="og:title" content="Physics-informed neural networks for porous-media flow | Rami Alshembari">
+  <meta property="og:description" content="Handing a neural network the equations a system obeys, not just measurements of it. A worked tour from a damped oscillator to reconstructing a full CFD flow field past a Darcy porous zone from a handful of snapshots, and reading an aquifer's diffusivity from five pressure gauges.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rami-alshembari.github.io/research-pinn">
+  <meta property="og:image" content="https://rami-alshembari.github.io/research/pinn/figures/porous_wake.png">
+  <meta property="og:image:alt" content="Speed and pressure fields of unsteady flow past a porous block: the numerical solution and a physics-informed neural network, side by side, visually identical.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rami-alshembari.github.io/research/pinn/figures/porous_wake.png">
+  <title>Physics-informed neural networks for porous-media flow | Rami Alshembari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..800;1,400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha512-fHwaWebuwA7NSF5Qg/af4UeDx9XqUpYpOGgubo3yWu+b2IQR4UeQwbb42Ti7gVAjNtVoI/I9TEoYeu9omwcC6g==" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fieldwork.css">
+  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="research-pinn.css">
+</head>
+<body class="field-page">
+  <a class="skip-link" href="#main-content">Skip to the article</a>
+
+  <header class="site-nav topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="/" aria-label="Rami Alshembari, home"><strong>Rami</strong> <span>Alshembari</span></a>
+      <nav class="nav-links" id="site-menu" aria-label="Primary navigation">
+        <a href="/#profile">Profile</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#education">Education</a>
+        <a href="/#publications">Publications</a>
+        <a href="/research" aria-current="location">Research</a>
+        <a href="/fieldtrip">Fieldwork</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="topbar-tools">
+        <a href="https://github.com/Rami-Alshembari" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+        <a href="https://uk.linkedin.com/in/rashemb" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M1 5.5h3V15H1zM2.5 .8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4ZM6 5.5h2.9v1.3c.5-.9 1.6-1.6 3-1.6 2.6 0 3.1 1.7 3.1 4V15h-3V9.9c0-1-.3-1.9-1.4-1.9S9 8.8 9 9.9V15H6z"/></svg></a>
+        <a href="mailto:R.Alshembari@exeter.ac.uk" aria-label="Email"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5"/></svg></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <header class="field-masthead">
+    <div class="container field-masthead-inner">
+      <nav class="field-breadcrumb" aria-label="Breadcrumb">
+        <a href="/research">Research highlights</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Physics-informed neural networks</span>
+      </nav>
+      <p class="field-kicker">Research highlight · Scientific machine learning</p>
+      <h1>Physics-informed neural networks for porous-media flow</h1>
+      <p class="field-lede">You can hand a neural network the <strong>equations a system obeys</strong>, not just measurements of it. This is a worked tour of that idea across four problems of rising difficulty: a damped oscillator, two CFD flows past a Darcy porous zone, and an aquifer read from a pressure test. Every result is checked against an <strong>OpenFOAM</strong> solve or a published benchmark.</p>
+      <ul class="field-meta-list" aria-label="Topics">
+        <li>Scientific ML</li>
+        <li>PINNs</li>
+        <li>CFD</li>
+        <li>Porous media</li>
+      </ul>
+    </div>
+  </header>
+
+
+  <main class="container field-main" id="main-content">
+    <article class="research-article">
+
+      <div class="research-prose">
+        <p>A neural network is usually trained on data: show it enough matching pairs of input and output and it learns to reproduce the mapping. A <strong>physics-informed neural network</strong> (PINN) adds a second demand. As well as fitting the measurements, its prediction must satisfy the <strong>differential equation the system is known to obey</strong>, checked not at the data points but anywhere in the domain, by differentiating the network's own output.</p>
+        <p>That one extra term changes what the network can do. It can hold its shape where there is no data, match a benchmark it was never shown, reconstruct a whole flow field from a handful of sensors, and, turned around, recover an unknown coefficient of the equation itself from a sparse field test. What follows builds that up from the smallest possible example to a problem a conventional solver cannot do at all.</p>
+        <p>The reference flows here are computed with <strong>OpenFOAM</strong>, a finite-volume CFD solver. From this point on that output is called <em>the numerical solution</em>, and the network's output <em>the PINN</em>.</p>
+      </div>
+
+      <div class="research-prose">
+        <h2>The idea, in one dimension</h2>
+        <p>A mass on a damped spring is the smallest system worth the trouble. Its displacement <span class="math">\(x(t)\)</span> follows one linear differential equation:</p>
+      </div>
+
+      <div class="pinn-eq">$$m\,\ddot{x} + \mu\,\dot{x} + k\,x = 0, \qquad m = 1,\quad \mu = 4,\quad k = 400$$</div>
+      <span class="pinn-eq-note">Underdamped: about three oscillations before the motion decays away.</span>
+
+      <div class="rfig" data-reveal>
+        <p class="rfig-head"><span class="figure-index">Figure 1</span><strong>The damped oscillator, and how it is solved</strong></p>
+        <p class="rfig-intro">The whole system: a mass on a spring, with a damper resisting its motion. Released from rest at <span class="math">\(x = 1\)</span>, it swings back through the equilibrium point, overshoots, and each swing is smaller than the last as the damper bleeds off energy. The plot traces the displacement <span class="math">\(x(t)\)</span> as it happens; the dashed envelope <span class="math">\(\pm e^{-\delta t}\)</span> is the decay the damping sets. The panel below is the equation and its closed-form solution, evaluated live.</p>
+        <div class="rfig-stage">
+          <div data-viz="osc-model"></div>
+          <noscript><p class="fig-fallback">This animation needs JavaScript.</p></noscript>
+        </div>
+        <figcaption>This case has an exact solution in closed form, drawn here as the faint curve. Everything else on the page is about what to do when the equation is known but its solution is not.</figcaption>
+      </div>
+
+      <div class="research-prose">
+        <p>We generate the exact solution, then throw almost all of it away: keep <strong>10 measurements, spaced across the first 40&nbsp;%</strong> of the window, and add a little noise. Then we ask two identical networks (the same 3&nbsp;&times;&nbsp;64 <span class="math">\(\tanh\)</span> multilayer perceptron, same seed, same optimiser and training budget) to reconstruct the whole trajectory, including the 60&nbsp;% neither of them has any data for.</p>
+        <p><strong>Network A minimises data error.</strong> It adjusts weights until the curve passes through the 10 dots. <strong>Network B also minimises a physics error.</strong> At 200 points spread across the <em>entire</em> interval, with no labels needed, it takes its own prediction <span class="math">\(f(t)\)</span>, differentiates it twice by autograd, and checks how badly it violates the ODE:</p>
+      </div>
+
+      <div class="pinn-eq">$$r(t) = f''(t) + \frac{\mu}{m}\,f'(t) + \frac{k}{m}\,f(t), \qquad \mathcal{L}_{\mathrm{phys}} = \frac{1}{N}\sum_{i} r(t_i)^2 \;\longrightarrow\; 0$$</div>
+      <span class="pinn-eq-note">A perfect solution makes <span class="math">\(r(t)\)</span> zero everywhere. The loss is available at any <span class="math">\(t\)</span>, with or without a measurement there.</span>
+
+      <div class="rfig" data-reveal>
+        <p class="rfig-head"><span class="figure-index">Figure 2</span><strong>The same ten points, with and without the equation</strong></p>
+        <p class="rfig-intro">Two identical small networks, the <strong>same ten noisy measurements</strong> (taken only over the first 40&nbsp;% of the record), the same training budget. The only difference: the network on the right is also told the differential equation the oscillator obeys. Watch the iteration counter, and what happens where there is no data.</p>
+        <div class="rfig-stage">
+          <div data-viz="osc-training"></div>
+          <noscript><p class="fig-fallback">This animation needs JavaScript.</p></noscript>
+        </div>
+
+        <p class="rfig-sub">Why it works: a regulariser you cannot argue with</p>
+        <p class="rfig-intro">Both networks drive their data loss down, but the plain one keeps going, pushing it a full order of magnitude <em>below</em> the measurement noise. It is fitting the noise. The PINN cannot: bending the curve to chase a noisy point throws off <span class="math">\(r(t)\)</span> at the hundreds of collocation points nearby, so it settles at the noise floor and stops.</p>
+        <div class="rfig-stage">
+          <div data-viz="osc-loss"></div>
+          <noscript><p class="fig-fallback">This figure needs JavaScript.</p></noscript>
+        </div>
+        <figcaption><strong>Extrapolation RMSE: 0.96 for the plain fit, 0.004 with the physics term</strong>, a factor of about 250. The dotted line on the loss panel is the variance of the measurement noise, the best an honest fit should do; the plain network sails past it.</figcaption>
+      </div>
+
+      <div class="research-prose">
+        <h2>How the network learns</h2>
+        <p>"The network" is just a function with a lot of knobs: a short stack of matrix multiplies and <span class="math">\(\tanh\)</span> squashes that turns a coordinate into a predicted value, <span class="math">\(f(t;\theta)\)</span>. The knobs <span class="math">\(\theta\)</span>, the weights, start random, so the output starts as noise.</p>
+        <p><strong>Training is turning the knobs to shrink the loss.</strong> Each step: run the current <span class="math">\(f\)</span>, add up how wrong it is (the data, physics and boundary terms), and nudge <em>every</em> knob a little in the direction that reduces that total. That direction is the gradient <span class="math">\(\partial \mathcal{L}/\partial \theta\)</span>, computed by <strong>automatic differentiation</strong>, the chain rule applied mechanically, backwards through the network.</p>
+        <p>The physics term needs derivatives of <span class="math">\(f\)</span> with respect to its <em>inputs</em>, <span class="math">\(\partial f/\partial t\)</span> and <span class="math">\(\partial^2 f/\partial t^2\)</span>, to substitute into the ODE. The same machinery produces those, exactly, at no extra cost. That is the whole algorithm, and it does not change between the examples below. What changes is only the equation that goes into the physics term, and, in the last one, that the equation has an unknown in it.</p>
+      </div>
+
+      <div class="rfig" data-reveal>
+        <p class="rfig-head"><span class="figure-index">Figure 3</span><strong>One training step</strong></p>
+        <p class="rfig-intro">A small network training live in the browser. Edge colour and thickness are the current weight values; a point goes forward to a prediction, the loss scores it against the data and the ODE residual, and the gradient flows back so every weight moves a little downhill. The toggle switches the physics loss on and off: with it off, the fit chases the data window and diverges outside it.</p>
+        <div class="rfig-stage">
+          <div data-viz="nn-explainer"></div>
+          <noscript><p class="fig-fallback">This demo needs JavaScript.</p></noscript>
+        </div>
+      </div>
+
+      <div class="research-prose">
+        <h2>Example 1 &middot; The lid-driven cavity</h2>
+        <p>This is the case every CFD course opens with: a square box of fluid whose top wall slides to the right at constant speed while the other three walls stay put. The lid drags the fluid around; at Reynolds number 100 the box settles into a single slow recirculating vortex and stops changing, a <strong>steady state</strong>. The numerical solution here is a bare laminar incompressible solve (<code>icoFoam</code>) on a 64&nbsp;&times;&nbsp;64 grid.</p>
+      </div>
+
+      <div class="rfig" data-reveal>
+        <p class="rfig-head"><span class="figure-index">Figure 4</span><strong>The lid-driven cavity setup</strong></p>
+        <p class="rfig-intro">The top wall (the lid) slides right at a fixed speed <span class="math">\(U = 1\)</span>; the left, right and bottom walls are fixed, with <span class="math">\(u = v = 0\)</span> on each. Viscous drag from the lid pulls the fluid along the top, down the right wall, back along the bottom and up the left wall, closing into one slow clockwise vortex whose centre sits above and right of the box centre. At <span class="math">\(\mathrm{Re} = 100\)</span> this circulation reaches a steady state and stops changing.</p>
+        <div class="rfig-stage">
+          <div data-viz="cavity-model"></div>
+          <noscript><p class="fig-fallback">This schematic needs JavaScript.</p></noscript>
+        </div>
+      </div>
+
+      <div class="pinn-eq">$$\begin{aligned}
+\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &= 0 \\[3pt]
+u\,\frac{\partial u}{\partial x} + v\,\frac{\partial u}{\partial y} &= -\frac{\partial p}{\partial x} + \frac{1}{\mathrm{Re}}\,\nabla^2 u \\[3pt]
+u\,\frac{\partial v}{\partial x} + v\,\frac{\partial v}{\partial y} &= -\frac{\partial p}{\partial y} + \frac{1}{\mathrm{Re}}\,\nabla^2 v
+\end{aligned}$$</div>
+      <span class="pinn-eq-note">Incompressible Navier-Stokes with <span class="math">\(\mathrm{Re} = 100\)</span> on the unit square. No time derivative, the flow is steady. The box is closed, so <span class="math">\(p\)</span> is only fixed up to a constant.</span>
+      <p class="pinn-specline">Reynolds no. 100&nbsp;&nbsp;·&nbsp;&nbsp;lid speed 1 m/s&nbsp;&nbsp;·&nbsp;&nbsp;box 0.1 m&nbsp;&nbsp;·&nbsp;&nbsp;mesh 64 × 64&nbsp;&nbsp;·&nbsp;&nbsp;cells 4096&nbsp;&nbsp;·&nbsp;&nbsp;state steady</p>
+
+      <div class="research-prose">
+        <p>Same recipe as the oscillator, one dimension up: a small MLP maps <span class="math">\((x, y)\)</span> to <span class="math">\((u, v, p)\)</span>, trained against the 4096 grid cells <em>and</em> the steady Navier-Stokes residual above (by autograd, at random points), <em>and</em> the wall conditions: lid <span class="math">\(u = 1\)</span>, every other wall <span class="math">\(u = v = 0\)</span>.</p>
+        <p>Ghia, Ghia &amp; Shin published tabulated cavity solutions in 1982 that are still <em>the</em> reference every cavity solver is checked against, computed with a different method entirely, a 129&nbsp;&times;&nbsp;129 multigrid code. Our PINN never saw those numbers; it only saw a 64&nbsp;&times;&nbsp;64 solve. Its velocity profiles along the two centre lines land right on the Ghia points anyway. And it holds up when the 4096 cells are replaced with just <strong>50 scattered "sensor" readings</strong>, the physics loss kept everywhere, a preview of the next example in miniature.</p>
+      </div>
+
+      <div class="rfig" data-reveal>
+        <p class="rfig-head"><span class="figure-index">Figure 5</span><strong>Steady cavity flow: field, benchmark, and 50 points</strong></p>
+        <p class="rfig-intro">The numerical solution and the PINN, with streamlines. The recirculating vortex, its off-centre core and the small corner eddies all line up; <strong>speed RMSE is 0.010</strong>. The error concentrates in the top two corners, where the moving lid meets a fixed wall and the true solution is singular.</p>
+        <div class="rfig-stage">
+          <div data-viz="cavity-field"></div>
+          <noscript><p class="fig-fallback">This figure needs JavaScript.</p></noscript>
+        </div>
+
+        <p class="rfig-sub">Against a benchmark it was never given</p>
+        <p class="rfig-intro">Velocity along the vertical and horizontal centre lines: the numerical solution, the PINN, and the 1982 Ghia table. <strong>PINN vs Ghia RMSE: 0.007 on <span class="math">\(u\)</span>, 0.005 on <span class="math">\(v\)</span></strong>, the same order as the difference between two published cavity codes.</p>
+        <div class="rfig-stage">
+          <div data-viz="cavity-ghia"></div>
+          <noscript><p class="fig-fallback">This figure needs JavaScript.</p></noscript>
+        </div>
+
+        <p class="rfig-sub">Fifty points are enough</p>
+        <p class="rfig-intro">Retrained from scratch on just 50 scattered readings of the field instead of all 4096, keeping the physics loss everywhere. The reconstructed field, and the benchmark match, barely move (<span class="math">\(u\)</span> vs Ghia: 0.004). The equations cover the domain the data does not.</p>
+        <div class="rfig-stage">
+          <div data-viz="cavity-sparse"></div>
+          <noscript><p class="fig-fallback">This figure needs JavaScript.</p></noscript>
+        </div>
+      </div>
+
+      <div class="research-prose">
+        <h2>Example 2 &middot; Flow past a porous block</h2>
+        <p>A step up from the cavity: two-dimensional incompressible flow entering at <span class="math">\(u = 1\)</span>, past a 1&nbsp;&times;&nbsp;1 square patch at the origin where an extra momentum sink resists the fluid, a porous plug. The <code>DarcyForchheimer</code> model can add a resistance linear in velocity (Darcy's law) and an optional quadratic one (Forchheimer); this case zeroes the quadratic term, leaving textbook Darcy drag. At Reynolds number 200 the wake sheds vortices; unlike the cavity, this flow never settles.</p>
+      </div>
+
+      <div class="rfig" data-reveal>
+        <p class="rfig-head"><span class="figure-index">Figure 6</span><strong>Flow past a porous block</strong></p>
+        <p class="rfig-intro">Uniform flow enters from the left at <span class="math">\(u = 1\)</span>. Inside the 1&nbsp;&times;&nbsp;1 porous patch the Darcy term <span class="math">\(-\nu\,d\,u\)</span> resists the fluid, so most of the stream diverts around it and only a trickle passes through. Downstream the two shear layers roll up into a <strong>von Kármán vortex street</strong>, alternating clockwise and anticlockwise: at <span class="math">\(\mathrm{Re} = 200\)</span> this shedding is self-sustaining and the flow never reaches a steady state.</p>
+        <div class="rfig-stage">
+          <div data-viz="porous-model"></div>
+          <noscript><p class="fig-fallback">This schematic needs JavaScript.</p></noscript>
+        </div>
+      </div>
+
+      <div class="pinn-eq">$$\begin{aligned}
+\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} &= 0 \\[3pt]
+\frac{\partial u}{\partial t} + u\,\frac{\partial u}{\partial x} + v\,\frac{\partial u}{\partial y} &= -\frac{\partial p}{\partial x} + \nu\,\nabla^2 u - \nu\,d\,m(x,y)\,u \\[3pt]
+\frac{\partial v}{\partial t} + u\,\frac{\partial v}{\partial x} + v\,\frac{\partial v}{\partial y} &= -\frac{\partial p}{\partial y} + \nu\,\nabla^2 v - \nu\,d\,m(x,y)\,v
+\end{aligned}$$</div>
+      <span class="pinn-eq-note">The cavity's equations, with two things added back: the unsteady term <span class="math">\(\partial/\partial t\)</span>, and the drag <span class="math">\(-\nu\,d\,m(x,y)\,u\)</span>. Here <span class="math">\(m(x,y)\)</span> is 1 inside the porous box and 0 outside; with <span class="math">\(\nu = 5\times10^{-3}\)</span> and <span class="math">\(d = 1000\)</span> that term dominates inside the box, where the flow obeys <span class="math">\(\nabla p \approx -\nu d\,\mathbf{u}\)</span>, Darcy's law.</span>
+      <p class="pinn-specline">viscosity ν 5×10⁻³&nbsp;&nbsp;·&nbsp;&nbsp;Darcy d 1000&nbsp;&nbsp;·&nbsp;&nbsp;Re 200&nbsp;&nbsp;·&nbsp;&nbsp;domain 8 × 4&nbsp;&nbsp;·&nbsp;&nbsp;cells 2048&nbsp;&nbsp;·&nbsp;&nbsp;snapshots 101</p>
+
+      <div class="research-prose">
+        <p>The network is a plain 6-layer, 128-wide MLP mapping <span class="math">\((t, x, y)\)</span> to <span class="math">\((u, v, p)\)</span>. "Physics-informed" is entirely in the loss: a <strong>data</strong> term against the numerical rows, a <strong>physics</strong> term (the PDE residual by autograd, at random points, no label required), and a <strong>boundary</strong> term for the inlet, outlet and walls.</p>
+        <p><strong>The fair test.</strong> Every 7th time step (<code>t = 6, 13, 20, … 97</code>, 14 snapshots in all) is removed from the data loss completely and used only for grading. If the network were merely interpolating between labelled instants, these would catch it. Trained on all 87 non-withheld snapshots (about 5 minutes on an Apple GPU), the network hits a held-out RMSE of <strong>0.068</strong> on <span class="math">\(u\)</span>, <strong>0.084</strong> on <span class="math">\(v\)</span>, <strong>0.048</strong> on <span class="math">\(p\)</span>, against a velocity range near <span class="math">\([-0.6,\ 1.7]\)</span>. One number hides a split, though.</p>
+      </div>
+
+      <div class="rfig" data-reveal>
+        <p class="rfig-head"><span class="figure-index">Figure 7</span><strong>The trained network, stepped through the whole simulation</strong></p>
+        <p class="rfig-intro">The numerical speed, the PINN speed, and their absolute error, played through <span class="math">\(t = 0 \dots 100\)</span>. <strong>Early and mid-run the PINN is indistinguishable from the numerical solution</strong> and the error panel stays dark, including at the withheld times. Once vortex shedding becomes fully periodic (roughly <span class="math">\(t > 60\)</span>) the error grows downstream: the network keeps the wake's shape but drifts out of phase with individual vortices. Feeding a single global time coordinate over a long, near-chaotic horizon is a known weak spot for PINNs, shown here, not hidden.</p>
+        <div class="rfig-stage">
+          <div data-viz="flow-evolution"></div>
+          <noscript><p class="fig-fallback">This animation needs JavaScript.</p></noscript>
+        </div>
+        <figcaption>Fourier time features or a sequence model would be the next step for the long-horizon phase drift.</figcaption>
+      </div>
+
+      <div class="research-prose">
+        <h2>The scarcity study: cut the data, keep the equations</h2>
+        <p>Same architecture, optimiser, epoch budget and, crucially, the same 14 held-out test snapshots. Two knobs change: <strong>how many of the 87 training snapshots are kept</strong> (100&nbsp;%, 25&nbsp;%, 10&nbsp;%), and <strong>whether the physics term is on</strong>. Turning it off reduces the model to a plain data fit. The physics loss does not get weaker when snapshots are removed (it samples continuous points, not snapshots), so its share of the total loss grows automatically as data thins.</p>
+        <p>At 10&nbsp;% data the physics term cuts velocity RMSE by 14&nbsp;% and pressure by 12&nbsp;%. Read it the other way: <strong>velocity from 9 snapshots plus physics (0.088) is about what 22 snapshots buy without it (0.090)</strong>; the equations are worth roughly another dozen CFD runs here. And the tell is in the training loss: at 25&nbsp;% data the data-only model fits its training points about <strong>twice as tightly</strong> as the physics-constrained one, and generalises <em>worse</em> to the withheld snapshots. Better on what it saw, worse on what it did not: textbook overfitting, held back by the residual term.</p>
+      </div>
+
+      <div class="rfig" data-reveal>
+        <p class="rfig-head"><span class="figure-index">Figure 8</span><strong>Does the physics term earn its keep?</strong></p>
+        <p class="rfig-intro">Held-out RMSE against training-data budget. The physics-informed model (teal) beats the data-only model (red) for every field at every budget, and the margin widens as data gets scarce.</p>
+        <div class="rfig-stage">
+          <div data-viz="scarcity-comparison"></div>
+          <noscript><p class="fig-fallback">This figure needs JavaScript.</p></noscript>
+        </div>
+
+        <p class="rfig-sub">The same 9 training snapshots, both models</p>
+        <p class="rfig-intro">Speed field at <span class="math">\(t = 76\)</span>. The numerical wake is asymmetric: the jet deflects, the shed vortices do not mirror. The physics model keeps that asymmetry. The data-only model, with 9 labelled instants and nothing else, retreats to a smooth, near-symmetric average, a physically implausible guess.</p>
+        <div class="rfig-stage">
+          <div data-viz="scarcity-field"></div>
+          <noscript><p class="fig-fallback">This figure needs JavaScript.</p></noscript>
+        </div>
+      </div>
+
+      <div class="research-prose">
+        <h2>Example 3 &middot; Reading an aquifer from a pressure test</h2>
+        <p>You want to bank water in an aquifer, reinject cooled brine into a geothermal reservoir, or store CO&#8322; in a saline formation. First you need to know how the rock behaves: how readily it transmits fluid, and how much it soaks up under pressure. Those two properties set the <strong>hydraulic diffusivity</strong> <span class="math">\(D = T/S\)</span>, how fast a pressure disturbance spreads through the formation.</p>
+        <p>The standard field test: inject at a known rate, and watch the pressure rise at a handful of monitoring wells. Here the numerical solution (<code>laplacianFoam</code>) plays the role of the real aquifer, injecting into a well at the centre of a 2&nbsp;km square confined formation for about a day and a half, with the pressure obeying the diffusion equation that Darcy's law and mass balance give:</p>
+      </div>
+
+      <div class="pinn-eq">$$\frac{\partial p}{\partial t} = D\left(\frac{\partial^2 p}{\partial x^2} + \frac{\partial^2 p}{\partial y^2}\right) + q(\mathbf{x})$$</div>
+      <span class="pinn-eq-note"><span class="math">\(q\)</span> is the injection: a known rate in a known place. <span class="math">\(D\)</span> is not known. The exact solution of this for an ideal well in an infinite aquifer is the 1935 Theis equation, which hydrogeologists have matched pressure histories against by hand for ninety years.</span>
+      <p class="pinn-specline">domain 2 km sq.&nbsp;&nbsp;·&nbsp;&nbsp;solver laplacianFoam&nbsp;&nbsp;·&nbsp;&nbsp;test length ~34 h&nbsp;&nbsp;·&nbsp;&nbsp;monitoring wells 5&nbsp;&nbsp;·&nbsp;&nbsp;readings 150&nbsp;&nbsp;·&nbsp;&nbsp;noise ±0.02</p>
+
+      <div class="research-prose">
+        <p>Every earlier example gave the network a complete PDE. This one is missing <span class="math">\(D\)</span>. So we make <span class="math">\(D\)</span> a <strong>trainable number</strong>, one extra parameter, updated by the same gradient step as the weights, and let the physics loss fill it in. The network fits the pressures it was shown; the residual term drives <span class="math">\(D\)</span> to whatever value makes that field actually obey diffusion. It is started at <strong>4&nbsp;m&#178;/s, four times too high</strong>.</p>
+      </div>
+
+      <div class="rfig" data-reveal>
+        <p class="rfig-head"><span class="figure-index">Figure 9</span><strong>Recovering the diffusivity, and the field, from five gauges</strong></p>
+        <p class="rfig-intro">The trainable <span class="math">\(D\)</span> against training step. From a deliberately bad guess it converges onto the true value, <strong>within 2.8&nbsp;%</strong>, pulled there by nothing but the requirement that the pressure field satisfy the diffusion equation.</p>
+        <div class="rfig-stage">
+          <div data-viz="aquifer-infer"></div>
+          <noscript><p class="fig-fallback">This figure needs JavaScript.</p></noscript>
+        </div>
+
+        <p class="rfig-sub">Pressure buildup at the monitoring wells</p>
+        <p class="rfig-intro">Five gauges, read every hour or so with noise. The PINN reproduces every history and gives a continuous curve between the readings. The delay and damping with distance <em>is</em> the diffusion signature the fit reads <span class="math">\(D\)</span> from.</p>
+        <div class="rfig-stage">
+          <div data-viz="aquifer-wells"></div>
+          <noscript><p class="fig-fallback">This figure needs JavaScript.</p></noscript>
+        </div>
+
+        <p class="rfig-sub">The full 2 km pressure field, from 5 point sensors</p>
+        <p class="rfig-intro">RMSE <strong>0.018</strong> away from the well (against a peak buildup of 6). The diffusion equation, now with the right <span class="math">\(D\)</span>, constrains everything the sensors do not see. The one bright spot is at the well itself, where the coarse injection cell of the numerical solution makes a blocky peak the smooth network does not chase.</p>
+        <div class="rfig-stage">
+          <div data-viz="aquifer-field"></div>
+          <noscript><p class="fig-fallback">This figure needs JavaScript.</p></noscript>
+        </div>
+        <figcaption>A forward PINN competes with a CFD solver you already own. An <strong>inverse</strong> PINN does something the solver cannot: estimate an unknown coefficient <em>and</em> reconstruct a full field from sparse sensors, in one fit. Moving to a bounded, layered or leaky aquifer, where no analytical type-curve exists, is a one-line change to the residual.</figcaption>
+      </div>
+
+      <div class="research-callout">
+        <h3>What this shows</h3>
+        <ul>
+          <li><strong>The move is always the same.</strong> A network, a data loss, and the governing equation as a second loss checked by autograd, from a one-line oscillator to steady cavity flow to an unsteady wake. Only the equation in the residual changes.</li>
+          <li><strong>The physics term costs no labels.</strong> It checks a PDE residual at random points in the domain. Remove CFD data and it is exactly as strong, which is why 50 cavity points reproduce a benchmark, and why its benefit rises as data falls.</li>
+          <li><strong>It is regularisation, not magic.</strong> With a full data record the network is already near its noise floor and the gain is small. The benefit concentrates where you would predict: scarce data, and the field (pressure) that data alone constrains least.</li>
+          <li><strong>Hard physics is still hard.</strong> Even with data and physics, this network loses phase-lock on individual vortices once shedding is fully periodic and far from any label. Shown here, not hidden.</li>
+          <li><strong>Nothing was scored on data the loss had seen.</strong> Every number on the flow examples is measured against snapshots the training loss never touched.</li>
+          <li><strong>The inverse problem is the real prize.</strong> Making an unknown PDE coefficient trainable turns the same setup into a field-data tool: recover the aquifer's diffusivity <em>and</em> its whole pressure field from five gauges. That is something a forward solver cannot do at all.</li>
+        </ul>
+      </div>
+
+      <div class="research-prose">
+        <h2>Method and reproduction</h2>
+        <p>Every example is self-contained. The oscillator, cavity and aquifer cases need only PyTorch; the porous-block example uses NVIDIA PhysicsNeMo. The four reference cases are finite-volume (OpenFOAM 14) solves. The interactive figures on this page are drawn client-side with D3 from the same numbers the static figures use.</p>
+      </div>
+
+      <div class="research-table-wrap">
+        <table class="research-table">
+          <thead>
+            <tr><th scope="col">Piece</th><th scope="col">Tooling</th><th scope="col">Detail</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Damped oscillator</td>
+              <td>PyTorch</td>
+              <td>3 &times; 64 tanh MLP; 10 noisy measurements over the first 40 % of the record; 200 collocation points; extrapolation RMSE 0.004 with physics vs 0.96 without</td>
+            </tr>
+            <tr>
+              <td>Lid-driven cavity</td>
+              <td>Finite-volume solve (<code>icoFoam</code>) + PyTorch</td>
+              <td>Re 100, 64 &times; 64 mesh (4096 cells), steady; speed RMSE 0.010; vs Ghia, Ghia &amp; Shin (1982) RMSE 0.007 / 0.005; holds from 50 scattered points</td>
+            </tr>
+            <tr>
+              <td>Flow past a porous block</td>
+              <td>Finite-volume solve (<code>DarcyForchheimer</code>) + NVIDIA PhysicsNeMo</td>
+              <td>Re 200, 8 &times; 4 domain, 101 snapshots; 6 &times; 128 MLP on (t, x, y); every 7th snapshot withheld; held-out RMSE 0.068 / 0.084 / 0.048 on u / v / p</td>
+            </tr>
+            <tr>
+              <td>Scarcity sweep</td>
+              <td>Same as above</td>
+              <td>Training budget 100 % / 25 % / 10 %, physics on and off, same 14 test snapshots; physics wins at every budget, margin widens as data thins</td>
+            </tr>
+            <tr>
+              <td>Confined aquifer (inverse)</td>
+              <td>Finite-volume solve (<code>laplacianFoam</code>) + PyTorch</td>
+              <td>2 km square, ~34 h injection, 5 monitoring wells, 150 noisy readings; hydraulic diffusivity D trainable, started 4&times; too high, recovered within 2.8 %; field RMSE 0.018 away from the well</td>
+            </tr>
+            <tr>
+              <td>Benchmark values</td>
+              <td>Published tables</td>
+              <td>Ghia, Ghia &amp; Shin, <em>J. Comput. Phys.</em> 48 (1982) 387&ndash;411; Theis (1935) for the aquifer type-curve</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="research-prose">
+        <h2>References</h2>
+        <ol class="research-refs">
+          <li id="ref-1">U. Ghia, K. N. Ghia, and C. T. Shin. "High-Re solutions for incompressible flow using the Navier-Stokes equations and a multigrid method." <em>Journal of Computational Physics</em> 48 (1982): 387&ndash;411.</li>
+          <li id="ref-2">C. V. Theis. "The relation between the lowering of the piezometric surface and the rate and duration of discharge of a well using ground-water storage." <em>Transactions, American Geophysical Union</em> 16 (1935): 519&ndash;524.</li>
+          <li id="ref-3">M. Raissi, P. Perdikaris, and G. E. Karniadakis. "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations." <em>Journal of Computational Physics</em> 378 (2019): 686&ndash;707.</li>
+        </ol>
+      </div>
+
+      <div class="research-prose">
+        <h2>Credit and licensing</h2>
+        <p>Analysis, training and figures: <strong>Rami Alshembari, PhD</strong>. An educational example, not a production forecasting tool. Built with OpenFOAM, PyTorch and NVIDIA PhysicsNeMo; interactive figures rendered with D3. Benchmark values from Ghia, Ghia &amp; Shin (1982) and Theis (1935). Use and adapt freely; when reusing a figure, keep the credit line shown on it and link back to this page.</p>
+      </div>
+
+      <nav class="field-page-links" aria-label="Research highlight navigation">
+        <a href="/research">&larr; All research highlights</a>
+        <a href="/">Return to CV &rarr;</a>
+      </nav>
+
+    </article>
+  </main>
+
+  <footer class="site-footer field-footer" id="contact">
+    <div class="container footer-inner" data-reveal>
+      <div>
+        <p class="footer-title">Open, reproducible physics-based modelling.</p>
+        <a class="footer-email" href="mailto:R.Alshembari@exeter.ac.uk">R.Alshembari@exeter.ac.uk &rarr;</a>
+      </div>
+      <div class="footer-meta">
+        <p>Rami Alshembari · <span data-year>2026</span></p>
+        <a href="/research">All research highlights &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha512-LQNxIMR5rXv7o+b1l8+N1EZMfhG7iFZ9HhnbJkTp4zjNr5Wvst75AqUeFDxeRUa7l5vEDyUiAip//r+EFLLCyA==" crossorigin="anonymous"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" integrity="sha512-iWiuBS5nt6r60fCz26Nd0Zqe0nbk1ZTIQbl3Kv7kYsX+yKMUFHzjaH2+AnM6vp2Xs+gNmaBAVWJjSmuPw76Efg==" crossorigin="anonymous"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});"></script>
+  <script src="research/vendor/d3.v7.min.js" defer></script>
+  <script src="research/pinn/data.js" defer></script>
+  <script src="research/pinn/charts.js" defer></script>
+</body>
+</html>
