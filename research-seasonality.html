@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js');</script>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){var p=location.pathname,n=p;if(p.slice(-11)==='/index.html')n=p.slice(0,-10);else if(p.slice(-5)==='.html')n=p.slice(0,-5);if(n!==p)history.replaceState(null,'',n+location.search+location.hash);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why did the 1911 Kemin earthquake cause far more ground failure in Almaty than the 1887 Verny earthquake? A study of how a frozen winter soil layer can trap pore pressure and promote liquefaction.">
+  <meta name="author" content="Rami Alshembari">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" type="image/png" href="RA__.png">
+  <link rel="canonical" href="https://rami-alshembari.github.io/research-seasonality">
+  <meta property="og:title" content="Seasonality in earthquake site response: frozen ground and liquefaction in Almaty | Rami Alshembari">
+  <meta property="og:description" content="Why did the 1911 Kemin earthquake cause far more ground failure in Almaty than the 1887 Verny earthquake? A study of how a frozen winter soil layer can trap pore pressure and promote liquefaction.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rami-alshembari.github.io/research-seasonality">
+  <meta property="og:image" content="https://rami-alshembari.github.io/research/seasonality/fig2-ground-failure-1911.jpg">
+  <meta property="og:image:alt" content="Historical photographs of ground cracks in Verny after the 1911 Kemin earthquake">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rami-alshembari.github.io/research/seasonality/fig2-ground-failure-1911.jpg">
+  <title>Seasonality in earthquake site response: frozen ground and liquefaction in Almaty | Rami Alshembari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..800;1,400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261202d">
+  <link rel="stylesheet" href="fieldwork.css?v=20261202d">
+  <link rel="stylesheet" href="research.css?v=20261202d">
+</head>
+<body class="field-page">
+  <a class="skip-link" href="#main-content">Skip to the article</a>
+
+  <header class="site-nav topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="/" aria-label="Rami Alshembari, home"><strong>Rami</strong> <span>Alshembari</span></a>
+      <nav class="nav-links" id="site-menu" aria-label="Primary navigation">
+        <a href="/#profile">Profile</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#education">Education</a>
+        <a href="/#publications">Publications</a>
+        <a href="/research" aria-current="location">Research</a>
+        <a href="/fieldtrip">Fieldwork</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="topbar-tools">
+        <a href="https://scholar.google.com/citations?user=D3kNIOEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 1 0 5l8 4 6.5-3.25V11H16V5L8 1Zm-5 7.2V11c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.2L8 10.7 3 8.2Z"/></svg></a>
+        <a href="https://uk.linkedin.com/in/rashemb" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M1 5.5h3V15H1zM2.5 .8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4ZM6 5.5h2.9v1.3c.5-.9 1.6-1.6 3-1.6 2.6 0 3.1 1.7 3.1 4V15h-3V9.9c0-1-.3-1.9-1.4-1.9S9 8.8 9 9.9V15H6z"/></svg></a>
+        <a href="mailto:R.Alshembari@exeter.ac.uk" aria-label="Email"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5"/></svg></a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme" title="Light / dark theme"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.6v10.8a5.4 5.4 0 0 1 0-10.8Z"/></svg></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <header class="field-masthead">
+    <div class="container field-masthead-inner">
+      <nav class="field-breadcrumb" aria-label="Breadcrumb">
+        <a href="/research">Research highlights</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Seasonality in site response</span>
+      </nav>
+      <p class="field-kicker">Research highlight · Earthquake site response</p>
+      <h1>Frozen ground and liquefaction: seasonality in site response</h1>
+      <p class="field-lede">Two large earthquakes struck Almaty, Kazakhstan, a generation apart. The more distant one, in midwinter, tore the ground open. This study tests whether a <strong>frozen surface layer</strong> made the difference.</p>
+      <ul class="field-meta-list" aria-label="Topics">
+        <li>Almaty, Kazakhstan</li>
+        <li>Liquefaction</li>
+        <li>Site response</li>
+        <li>ICTP · OGS, Trieste</li>
+      </ul>
+    </div>
+  </header>
+
+
+  <main class="container field-main" id="main-content">
+    <article class="research-article">
+
+      <div class="research-prose">
+        <h2>The question</h2>
+        <p>Almaty, formerly Verny, was hit by the <strong>Mw&nbsp;7.3 Verny earthquake on 9 June 1887</strong> and the <strong>Mw&nbsp;7.8 Kemin earthquake on 3 January 1911</strong>. The Kemin earthquake was about 40&nbsp;km away, yet it caused remarkable soil deformation and ground failure in the city, with cracks reported up to 1&nbsp;m wide and 5&nbsp;m deep.</p>
+        <p>One struck at the end of spring, the other in the middle of winter. I carried out this work in 2018 and 2019 at the International Centre for Theoretical Physics (ICTP) and the National Institute of Oceanography and Applied Geophysics (OGS) in Trieste, to test whether the season could explain the difference.</p>
+      </div>
+
+      <figure class="research-figure" data-reveal>
+        <a href="research/seasonality/fig1-almaty-map.jpg" target="_blank" rel="noopener noreferrer"><img src="research/seasonality/fig1-almaty-map.jpg" alt="Maps of southern Kazakhstan and Almaty showing the epicentres of the 1887 Verny and 1911 Kemin earthquakes, and the macroseismic intensity in old Verny" width="1800" height="1139" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <h3>Almaty and the two earthquakes</h3>
+          <p>(a) Almaty in southern Kazakhstan, with the epicentres of the 1887 Verny and 1911 Kemin earthquakes as white stars. (b) The present urban area, known active faults, and the old settlement of Verny (grey box). (c) Macroseismic intensity in Verny from the Kemin earthquake; black lines mark where liquefaction and ground failure occurred (redrawn after Nurmagambetov et al., 1999).</p>
+        </figcaption>
+      </figure>
+
+      <figure class="research-figure" data-reveal>
+        <a href="research/seasonality/fig2-ground-failure-1911.jpg" target="_blank" rel="noopener noreferrer"><img src="research/seasonality/fig2-ground-failure-1911.jpg" alt="Two historical photographs of wide ground cracks in snow-covered Verny after the January 1911 Kemin earthquake" width="1800" height="645" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <h3>Ground failure after the 1911 Kemin earthquake</h3>
+          <p>Ground failure documented in Verny after the 3 January 1911 earthquake (modified from Nurmagambetov et al., 1999).</p>
+        </figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <h2>The idea</h2>
+        <p>Shaking raises the water pressure in the pores of saturated soil. Normally that excess pressure drains upward through the surface. In an Almaty winter the top of the ground is frozen, which can seal the surface, trap the pressure beneath it, and push the soil below towards <strong>liquefaction</strong>.</p>
+      </div>
+
+      <figure class="research-figure" data-reveal style="max-width: 620px">
+        <a href="research/seasonality/fig5-temperature.jpg" target="_blank" rel="noopener noreferrer"><img src="research/seasonality/fig5-temperature.jpg" alt="Curve of average daily surface temperature in Almaty through the year, below zero in winter and peaking near 24 degrees in summer" width="1037" height="899" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <h3>Almaty is below freezing in early January</h3>
+          <p>Average daily surface temperature in Almaty with one standard deviation either side, from records between 1915 and 2001. In early January, when the Kemin earthquake struck, the average is well below zero; in June it is not.</p>
+        </figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <h2>How it was tested</h2>
+        <p>Seismic-noise array measurements in Almaty gave the shallow shear-wave velocity structure. Combined with borehole and temperature data, this defined a summer soil profile and a winter profile with a frozen top layer. A strong-motion record, scaled to match each earthquake, was then run through both profiles to model how pore-water pressure builds and drains, for a range of water-table depths and soil permeabilities.</p>
+      </div>
+
+      <figure class="research-figure" data-reveal>
+        <a href="research/seasonality/fig9-pore-pressure.jpg" target="_blank" rel="noopener noreferrer"><img src="research/seasonality/fig9-pore-pressure.jpg" alt="Two panels of modelled pore water pressure against depth at 40, 60 and 90 seconds, for the Verny and Kemin earthquakes" width="1559" height="1340" loading="lazy" decoding="async"></a>
+        <figcaption>
+          <h3>Pore-water pressure with depth, summer against winter</h3>
+          <p>Modelled pore-water pressure against depth at 40, 60 and 90 seconds into the shaking, with the water table at 1&nbsp;m. The thick line is the effective vertical stress; where pressure approaches it, the soil is close to liquefying. (a) The Verny earthquake with the summer profile. (b) The Kemin earthquake with the frozen winter profile, where pressure stays high near the surface.</p>
+        </figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <h2>What it shows</h2>
+        <p>For permeabilities typical of the soils in the area, a shallow frozen layer could have enhanced the ground failure seen in 1911, by stopping excess pore pressure from draining through the surface. The data are sparse and the soil parameters are not tightly constrained, so this is a plausible explanation, not a proof.</p>
+        <p><strong>The takeaway:</strong> in regions with cold winters, the season should be considered when assessing how the ground will respond to an earthquake.</p>
+      </div>
+
+      <div class="research-prose">
+        <h2>Reference</h2>
+        <p>Alshembari, R., Parolai, S., Boxberger, T., Sandron, D., Pilz, M., &amp; Sylacheva, N. (2020). <a href="https://doi.org/10.1785/0220190114" target="_blank" rel="noopener noreferrer">Seasonality in site response: An example from two historical earthquakes in Kazakhstan.</a> <em>Seismological Research Letters</em>, 91(1), 415&ndash;426.</p>
+        <p class="research-credit">Figures from the paper above, &copy; Seismological Society of America.</p>
+      </div>
+
+      <nav class="field-page-links" aria-label="Research highlight navigation">
+        <a href="/research">&larr; All research highlights</a>
+        <a href="/">Return to CV &rarr;</a>
+      </nav>
+
+    </article>
+  </main>
+
+  <footer class="site-footer field-footer" id="contact">
+    <div class="container footer-inner" data-reveal>
+      <div>
+        <p class="footer-title">Earthquake site response, seismic arrays and liquefaction hazard.</p>
+        <a class="footer-email" href="mailto:R.Alshembari@exeter.ac.uk">R.Alshembari@exeter.ac.uk &rarr;</a>
+      </div>
+      <div class="footer-meta">
+        <p>Rami Alshembari · <span data-year>2026</span></p>
+        <a href="/research">All research highlights &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261202d" defer></script>
+</body>
+</html>
