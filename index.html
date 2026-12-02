@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <script>document.documentElement.classList.add('js');</script>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){var p=location.pathname,n=p;if(p.slice(-11)==='/index.html')n=p.slice(0,-10);else if(p.slice(-5)==='.html')n=p.slice(0,-5);if(n!==p)history.replaceState(null,'',n+location.search+location.hash);})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rami Alshembari is a geophysical volcanologist at the University of Exeter, specialising in volcano deformation, seismology, geodesy, and physics-based numerical modelling.">
@@ -72,8 +73,10 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="topbar-tools">
+        <a href="https://scholar.google.com/citations?user=D3kNIOEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 1 0 5l8 4 6.5-3.25V11H16V5L8 1Zm-5 7.2V11c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.2L8 10.7 3 8.2Z"/></svg></a>
         <a href="https://uk.linkedin.com/in/rashemb" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M1 5.5h3V15H1zM2.5 .8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4ZM6 5.5h2.9v1.3c.5-.9 1.6-1.6 3-1.6 2.6 0 3.1 1.7 3.1 4V15h-3V9.9c0-1-.3-1.9-1.4-1.9S9 8.8 9 9.9V15H6z"/></svg></a>
         <a href="mailto:R.Alshembari@exeter.ac.uk" aria-label="Email"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5"/></svg></a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme" title="Light / dark theme"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.6v10.8a5.4 5.4 0 0 1 0-10.8Z"/></svg></button>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -119,13 +122,32 @@
           </div>
         </article>
 
+        <article class="slide" data-label="Gaza" style="--chars:10">
+          <div class="slide-media">
+            <img src="research/gaza/figures/cover.jpg" alt="Satellite radar map of the Gaza Strip: built-up ground that lost radar coherence in one 12-day window is marked in red" width="1600" height="1120" decoding="async" style="object-position: 70% 50%">
+            <span class="slide-credit">Contains modified Copernicus Sentinel-1 data</span>
+          </div>
+          <span class="slide-num" aria-hidden="true">03</span>
+          <div class="slide-text">
+            <p class="slide-kicker">Remote sensing · 2026</p>
+            <h2 class="slide-title"><span>Gaza Strip</span></h2>
+            <p class="slide-lede">Mapping how much of the built environment was destroyed, where and when, with satellite radar.</p>
+            <dl class="slide-facts">
+              <div><dt>Sensor</dt><dd>Sentinel-1 radar</dd></div>
+              <div><dt>Period</dt><dd>Oct 2023 – Jul 2026</dd></div>
+              <div><dt>Resolution</dt><dd>40 m</dd></div>
+            </dl>
+            <a class="slide-cta" href="/research-gaza">Read the study <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
         <article class="slide" data-label="Montserrat" style="--chars:15">
           <div class="slide-media">
             <img src="Montserrat%202024/IMG_4961.jpg" alt="Soufrière Hills Volcano under cloud, with the survey helicopter on its pad in the foreground" width="900" height="1200" decoding="async" style="object-position: 50% 100%">
           </div>
-          <span class="slide-num" aria-hidden="true">03</span>
+          <span class="slide-num" aria-hidden="true">04</span>
           <div class="slide-text">
-            <p class="slide-kicker">Montserrat · 2024</p>
+            <p class="slide-kicker">Montserrat · 2024–2026</p>
             <h2 class="slide-title"><span>Soufrière Hills</span></h2>
             <p class="slide-lede">High-precision GPS fieldwork and research collaboration with the Montserrat Volcano Observatory.</p>
             <dl class="slide-facts">
@@ -141,7 +163,7 @@
           <div class="slide-media">
             <img src="Sakurajima/IMG_7471.jpg" alt="Ash plume rising from the summit of Sakurajima" width="1200" height="900" decoding="async" style="object-position: 50% 55%">
           </div>
-          <span class="slide-num" aria-hidden="true">04</span>
+          <span class="slide-num" aria-hidden="true">05</span>
           <div class="slide-text">
             <p class="slide-kicker">Japan · 2025</p>
             <h2 class="slide-title"><span>Sakurajima</span></h2>
@@ -333,7 +355,7 @@
               <p><strong>R. Alshembari</strong>, J. Hickey, and L. Mantiloni. <em>Channelization of eruptible magma via hot melt injection into a porous magma mush reservoir: a 3D thermo-poroelastic modelling approach.</em></p>
             </li>
             <li>
-              <span class="publication-year">2026</span>
+              <span class="publication-year">Under review</span>
               <p>J. Hickey, <strong>R. Alshembari</strong>, L. Mantiloni, G. Seropian, Y. Maghsoudi, G. Gonzalez, B. McCormick Kilbride, B. Esse, and M. Burton. <a href="/research-krasheninnikov">Krasheninnikov eruption facilitated by Mw 8.8 Kamchatka earthquake and hidden critical state.</a></p>
             </li>
             <li>
@@ -471,7 +493,7 @@
         <div class="field-links">
           <a href="/montserrat-2024">
             <span>Soufrière Hills</span>
-            <strong>Montserrat · 2024</strong>
+            <strong>Montserrat · 2024–2026</strong>
             <small>View field journal →</small>
           </a>
           <a href="/sakurajima-2025">

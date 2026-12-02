@@ -1525,6 +1525,26 @@ body {
   color: var(--accent);
 }
 
+.theme-toggle {
+  display: grid;
+  width: 36px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
+html:not(.js) .theme-toggle {
+  display: none;
+}
+
 .menu-toggle {
   display: none;
   width: 44px;
@@ -2475,5 +2495,139 @@ html:not(.js) .hero-controls {
 
   .footer-email {
     font-size: 8pt;
+  }
+}
+
+/* ==========================================================================
+   CV on paper
+   The home page printed as a CV:
+   the carousel collapses to a plain name block, pictures drop out.
+   ========================================================================== */
+@media print {
+  .hero {
+    padding: 0 0 5mm;
+    overflow: visible;
+    border-bottom: 1px solid #999;
+  }
+
+  .hero-stage {
+    display: block;
+  }
+
+  .slide {
+    display: none !important;
+  }
+
+  .slide:first-child {
+    display: block !important;
+    min-height: 0;
+    visibility: visible !important;
+  }
+
+  .slide-media,
+  .slide-num,
+  .slide-cta {
+    display: none !important;
+  }
+
+  .slide-text {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 4mm 0 0;
+    font-size: inherit;
+  }
+
+  .slide-text > *,
+  .slide-title > span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .slide-text > .slide-kicker {
+    position: static;
+    padding: 0;
+    background: none;
+    font-size: 7.5pt;
+    transform: none !important;
+  }
+
+  .slide-title {
+    margin-bottom: 2mm;
+    overflow: visible;
+    color: #111;
+    font-size: 27pt;
+  }
+
+  .slide-lede {
+    max-width: none;
+    margin-bottom: 3mm;
+    color: #222;
+    font-size: 9.5pt;
+  }
+
+  .slide-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1mm 9mm;
+    margin: 0;
+  }
+
+  .slide-facts dt {
+    font-size: 6.5pt;
+  }
+
+  .slide-facts dd {
+    font-size: 8pt;
+  }
+
+  .publication-list li {
+    grid-template-columns: 26mm 1fr;
+  }
+
+  .publication-year {
+    font-size: 6.2pt;
+  }
+
+  .highlight-card {
+    display: block;
+    border: 0;
+    border-top: 1px solid #ddd;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .highlight-card + .highlight-card {
+    margin-top: 0;
+  }
+
+  .highlight-card-media,
+  .highlight-card-link {
+    display: none !important;
+  }
+
+  .highlight-card-body {
+    padding: 2.5mm 0;
+  }
+
+  .highlight-card h3 {
+    font-size: 9pt;
+  }
+
+  .highlight-card-body p {
+    margin-bottom: 0;
+    font-size: 7.6pt;
+  }
+
+  .site-footer {
+    border-top: 1px solid #999;
+    background: #fff !important;
+    color: #111;
+  }
+
+  .site-footer .footer-email,
+  .site-footer .footer-meta p {
+    color: #111;
   }
 }

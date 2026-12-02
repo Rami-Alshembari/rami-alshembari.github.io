@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <script>document.documentElement.classList.add('js');</script>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){var p=location.pathname,n=p;if(p.slice(-11)==='/index.html')n=p.slice(0,-10);else if(p.slice(-5)==='.html')n=p.slice(0,-5);if(n!==p)history.replaceState(null,'',n+location.search+location.hash);})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Fieldwork highlights from Rami Alshembari's volcano research campaigns at Soufrière Hills Volcano and Sakurajima.">
@@ -43,8 +44,10 @@
         <a href="/#contact">Contact</a>
       </nav>
       <div class="topbar-tools">
+        <a href="https://scholar.google.com/citations?user=D3kNIOEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 1 0 5l8 4 6.5-3.25V11H16V5L8 1Zm-5 7.2V11c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.2L8 10.7 3 8.2Z"/></svg></a>
         <a href="https://uk.linkedin.com/in/rashemb" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M1 5.5h3V15H1zM2.5 .8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4ZM6 5.5h2.9v1.3c.5-.9 1.6-1.6 3-1.6 2.6 0 3.1 1.7 3.1 4V15h-3V9.9c0-1-.3-1.9-1.4-1.9S9 8.8 9 9.9V15H6z"/></svg></a>
         <a href="mailto:R.Alshembari@exeter.ac.uk" aria-label="Email"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5"/></svg></a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme" title="Light / dark theme"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.6v10.8a5.4 5.4 0 0 1 0-10.8Z"/></svg></button>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -73,10 +76,10 @@
               <img srcset="thumbs-sm/Montserrat%202024/IMG_4751.jpg 400w, thumbs/Montserrat%202024/IMG_4751.jpg 700w, Montserrat%202024/IMG_4751.jpg 900w" sizes="(max-width: 720px) 92vw, 46vw" src="thumbs/Montserrat%202024/IMG_4751.jpg" alt="Aerial view across Montserrat during the 2024 field campaign" width="525" height="700" loading="eager" decoding="async">
             </div>
             <div class="campaign-card-body">
-              <p class="campaign-date">2024 · Montserrat</p>
+              <p class="campaign-date">2024–2026 · Montserrat</p>
               <h3>Soufrière Hills Volcano</h3>
               <p>High-precision GPS fieldwork and research collaboration with the Montserrat Volcano Observatory.</p>
-              <span class="campaign-card-link">View the Soufrière Hills 2024 field journal →</span>
+              <span class="campaign-card-link">View the Soufrière Hills field journal →</span>
             </div>
           </a>
 

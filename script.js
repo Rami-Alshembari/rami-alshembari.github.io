@@ -294,3 +294,28 @@ if (sectionTargets.length) {
     }
   });
 })();
+
+/* ---------------------------------------------------------------------------
+   Light / dark theme switch
+   With no choice stored the site follows the device. A click pins the other
+   theme on <html data-theme> and remembers it; an inline script in <head>
+   re-applies it before first paint on the next page.
+   --------------------------------------------------------------------------- */
+(() => {
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll('[data-theme-toggle]');
+  if (!buttons.length) return;
+
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const current = () => root.getAttribute('data-theme') || (system.matches ? 'dark' : 'light');
+  const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(current() === 'dark')));
+
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) { /* private mode: lasts for this page only */ }
+    sync();
+  }));
+
+  sync();
+})();
