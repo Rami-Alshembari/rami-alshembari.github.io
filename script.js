@@ -266,3 +266,31 @@ if (sectionTargets.length) {
   syncTag();
   schedule();
 })();
+
+/* ---------------------------------------------------------------------------
+   Looping animations
+   <video data-loop-video autoplay muted loop playsinline> plays on its own, so
+   it works even if this script never runs. This only pauses it while it is off
+   screen, and lets a click on the frame pause or resume it.
+   --------------------------------------------------------------------------- */
+(() => {
+  document.querySelectorAll('video[data-loop-video]').forEach((video) => {
+    let stopped = false; // true once the reader has clicked to pause
+    const play = () => { const p = video.play(); if (p) p.catch(() => { video.controls = true; }); };
+
+    video.addEventListener('click', () => {
+      if (video.controls) return;
+      stopped = !video.paused;
+      if (stopped) video.pause(); else play();
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting && !stopped) play();
+        else if (!entry.isIntersecting) video.pause();
+      }, { threshold: 0.2 }).observe(video);
+    } else {
+      play();
+    }
+  });
+})();

@@ -1672,6 +1672,17 @@ body {
   transition: transform 1600ms var(--ease);
 }
 
+.slide-credit {
+  position: absolute;
+  bottom: var(--sp-2);
+  left: var(--sp-3);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+
 .slide-num {
   position: absolute;
   right: 3.2%;
@@ -1939,6 +1950,11 @@ html:not(.js) .hero-controls {
     inset: auto;
     aspect-ratio: 4 / 3;
     max-height: 62vh;
+  }
+
+  .slide-credit {
+    top: var(--sp-4);
+    bottom: auto;
   }
 
   .slide-num {

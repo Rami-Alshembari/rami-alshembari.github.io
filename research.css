@@ -567,3 +567,11 @@ html:not(.js) .coh-scene img { position: static; }
     margin: 0 auto;
   }
 }
+
+.research-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
