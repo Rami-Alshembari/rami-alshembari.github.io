@@ -6,22 +6,22 @@
   <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <script>(function(){var p=location.pathname,n=p;if(p.slice(-11)==='/index.html')n=p.slice(0,-10);else if(p.slice(-5)==='.html')n=p.slice(0,-5);if(n!==p)history.replaceState(null,'',n+location.search+location.hash);})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A data-visualisation case study: the final race of the 2026 Formula 1 season, rebuilt from open timing and telemetry data into ten charts on strategy, overtaking and one fastest lap.">
+  <meta name="description" content="A data-visualisation case study: the final race of the 2026 Formula 1 season, rebuilt from open timing and telemetry data into twelve short films and five charts on strategy, overtaking and one fastest lap.">
   <meta name="author" content="Rami Alshembari">
   <meta name="theme-color" content="#f7f6f2">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="canonical" href="https://rami-alshembari.github.io/research-f1">
-  <meta property="og:title" content="The 2026 Abu Dhabi Grand Prix in ten charts | Rami Alshembari">
-  <meta property="og:description" content="A data-visualisation case study: the final race of the 2026 Formula 1 season, rebuilt from open timing and telemetry data into ten charts on strategy, overtaking and one fastest lap.">
+  <meta property="og:title" content="The 2026 Abu Dhabi Grand Prix, told in data | Rami Alshembari">
+  <meta property="og:description" content="A data-visualisation case study: the final race of the 2026 Formula 1 season, rebuilt from open timing and telemetry data into twelve short films and five charts on strategy, overtaking and one fastest lap.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rami-alshembari.github.io/research-f1">
   <meta property="og:image" content="https://rami-alshembari.github.io/research/f1/cover.jpg">
   <meta property="og:image:alt" content="Concentric rings showing every driver's tyre stints in the 2026 Abu Dhabi Grand Prix">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://rami-alshembari.github.io/research/f1/cover.jpg">
-  <title>The 2026 Abu Dhabi Grand Prix in ten charts | Rami Alshembari</title>
+  <title>The 2026 Abu Dhabi Grand Prix, told in data | Rami Alshembari</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..800;1,400..700&amp;display=swap" rel="stylesheet">
@@ -62,8 +62,8 @@
         <span aria-hidden="true">/</span>
         <span aria-current="page">Abu Dhabi Grand Prix 2026</span>
       </nav>
-      <p class="field-kicker">Case study · Data visualisation</p>
-      <h1>The 2026 Abu Dhabi Grand Prix in ten charts</h1>
+      <p class="field-kicker">Case study · Data visualisation and animation</p>
+      <h1>The 2026 Abu Dhabi Grand Prix, told in data</h1>
       <p class="field-lede">The last race of the 2026 Formula 1 season, rebuilt from <strong>open timing and telemetry data</strong>: who was on which tyre, who passed whom, and what one fastest lap looks like.</p>
       <ul class="field-meta-list" aria-label="Topics">
         <li>Data science</li>
@@ -97,8 +97,20 @@
 
       <div class="research-prose">
         <h2>Decided two laps from the end</h2>
-        <p>Max Verstappen won the 2026 Abu Dhabi Grand Prix from fourth on the grid, and he did not lead until lap 57 of 58. After almost an hour and a half of racing he crossed the line 1.672 seconds ahead of Oscar Piastri, with Kimi Antonelli third, 2.3 seconds back. The first eight cars finished within 24 seconds of each other. The ninth was more than 50 seconds further behind.</p>
-        <p>The chart below parks those eight cars along the finishing straight at their official gap to the winner, all drawn to one scale.</p>
+        <p>Max Verstappen won the 2026 Abu Dhabi Grand Prix from fourth on the grid, and he did not lead until lap 57 of 58. After almost an hour and a half of racing he crossed the line 1.672 seconds ahead of Oscar Piastri, with Kimi Antonelli third, 2.3 seconds back.</p>
+        <p>The first film is the whole Grand Prix at thirty times real speed. The top five finishers drive the circuit exactly where the position data puts them, while a running order of all 22 drivers reshuffles after every lap. Live gaps to the leader sit beside the five names, each pit stop flashes up with its stationary time and new tyre, and a banner marks both virtual safety cars.</p>
+      </div>
+
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/race-in-three-minutes.jpg" width="1280" height="720" aria-label="The Race in Three Minutes" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/race-in-three-minutes.mp4" type="video/mp4">
+          <a href="research/f1/films/race-in-three-minutes.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>The Race in Three Minutes · 3:06 · with sound</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <p>The first eight cars finished within 24 seconds of each other, and the ninth was more than 50 seconds further behind. The chart below parks those eight along the finishing straight at their official gap to the winner, all drawn to one scale.</p>
       </div>
 
       <figure class="f1-plate" data-reveal>
@@ -107,9 +119,47 @@
       </figure>
 
       <div class="research-prose">
+        <h2>The pass</h2>
+        <p>The moment that decided the race, in close-up. The camera follows Verstappen and Piastri from lap 55 to the flag, slowing to slow motion as they go side by side on lap 57. A counter tracks the distance between them in metres: 79 behind at the start of the chase, level at the pass, 88 ahead at the line.</p>
+      </div>
+
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/the-pass.jpg" width="1280" height="720" aria-label="The Pass" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/the-pass.mp4" type="video/mp4">
+          <a href="research/f1/films/the-pass.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>The Pass · 1:10 · with sound</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <h2>Lights out</h2>
+        <p>Back to the beginning: the start in real time, with all 22 cars. Five red lights come on, go out, and the grid launches. A live running order updates the instant one car gets ahead of another, and a mini-map keeps the whole field in view. By the end of the lap, Antonelli leads from Verstappen and pole-sitter Isack Hadjar.</p>
+      </div>
+
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/lights-out.jpg" width="1280" height="720" aria-label="Lights Out and Lap One" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/lights-out.mp4" type="video/mp4">
+          <a href="research/f1/films/lights-out.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>Lights Out and Lap One · 1:51 · with sound</figcaption>
+      </figure>
+
+      <div class="research-prose">
         <h2>Six leaders in 58 laps</h2>
-        <p>Isack Hadjar started on pole but Antonelli led from the first lap until his pit stop on lap 15. George Russell then led for three laps, Piastri for sixteen, Lewis Hamilton for one, and Lando Norris for sixteen more. Piastri took the lead back on lap 52 and held it until Verstappen passed him with two laps to go.</p>
-        <p>Here the whole race is drawn as one turn of a clock. The outer ring is first place and every ring inward is one place further back, so a line moving outward is a car gaining positions.</p>
+        <p>Antonelli led from the first lap until his pit stop on lap 15. George Russell then led for three laps, Piastri for sixteen, Lewis Hamilton for one, and Lando Norris for sixteen more. Piastri took the lead back on lap 52 and held it until Verstappen passed him with two laps to go. Six different drivers led, and the lead changed hands seven times.</p>
+        <p>In the lap chart, twenty-two lines grow from the grid on the left to the flag on the right, crossing whenever places change, and the leader's name updates as it happens.</p>
+      </div>
+
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/lap-chart.jpg" width="1280" height="720" aria-label="The Lap Chart" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/lap-chart.mp4" type="video/mp4">
+          <a href="research/f1/films/lap-chart.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>The Lap Chart · 0:36 · with sound</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <p>The same story can be drawn as one turn of a clock. The outer ring is first place and every ring inward is one place further back, so a line moving outward is a car gaining positions.</p>
       </div>
 
       <figure class="f1-plate" data-reveal>
@@ -120,22 +170,28 @@
       <div class="research-prose">
         <h2>Two ways to run the race</h2>
         <p>The lead changed hands so often because the front-runners split on strategy. Verstappen, both Mercedes and both Ferraris stopped twice, running soft tyres, then mediums, then softs again. The two McLarens stopped only once: Piastri stayed out on his first set of softs for 34 laps and Norris for 31, each then running mediums to the end.</p>
-        <p>In the next chart each ring is one driver, with the winner on the outside. Read clockwise from the gap: each arc is a stint on one set of tyres and each break is a pit stop. There were 36 stops in all.</p>
+        <p>Here tyre strategy becomes a wheel. Each driver is a ring, with the winner on the outside. The rings fill clockwise as the laps go by and change colour at every pit stop: red for soft, yellow for medium, white for hard. Counters keep a running total, ending on 36 pit stops across the field.</p>
       </div>
 
-      <figure class="f1-plate" data-reveal>
-        <a href="research/f1/01_tyre_wheel.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/01_tyre_wheel.svg" alt="Concentric rings, one per driver, coloured by tyre compound through the race" width="722" height="691" loading="lazy" decoding="async"></a>
-        <figcaption>Tyre stints for every driver. <span class="f1-key" style="background:#FF3B30"></span> Soft <span class="f1-key" style="background:#FFD12E"></span> Medium <span class="f1-key" style="background:#F2F2F2"></span> Hard</figcaption>
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/tyre-wheel.jpg" width="1280" height="720" aria-label="The Race in Rubber" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/tyre-wheel.mp4" type="video/mp4">
+          <a href="research/f1/films/tyre-wheel.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>The Race in Rubber · 0:36 · with sound</figcaption>
       </figure>
 
       <div class="research-prose">
-        <p>To see what those choices cost and gained, every car is measured against a phantom that laps at the winner's average pace, 1:30.639, from lights to flag. A rising line is a car going faster than the phantom and a falling line slower. The cliffs are pit stops, and the dips the whole field shares are the two virtual safety cars, on lap 2 and on laps 38 and 39.</p>
+        <p>To see what those choices cost and gained, every car is measured against a phantom that laps at the winner's average pace, 1:30.639, from lights to flag. Lines rise when a car is faster than the phantom and fall when it is slower. Pit stops appear as cliffs and the virtual safety cars as dips shared by the whole field, each captioned as it lands. The 13 cars that finished on the lead lap are shown.</p>
         <p>Verstappen made his second stop on lap 34 and spent the last 24 laps on fresh soft tyres, closing on the one-stopping McLarens ahead. His line climbs steadily to meet Piastri's at the very end.</p>
       </div>
 
-      <figure class="f1-plate" data-reveal>
-        <a href="research/f1/06_race_trace.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/06_race_trace.svg" alt="Lines showing each car's gap to a phantom car running at the winner's average pace" width="787" height="635" loading="lazy" decoding="async"></a>
-        <figcaption>Gap to a phantom car at the winner's average pace, for the 13 cars that finished on the lead lap. <span class="f1-key" style="background:#4781D7"></span> Verstappen.</figcaption>
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/race-unrolled.jpg" width="1280" height="720" aria-label="The Race, Unrolled" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/race-unrolled.mp4" type="video/mp4">
+          <a href="research/f1/films/race-unrolled.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>The Race, Unrolled · 0:42 · with sound</figcaption>
       </figure>
 
       <div class="research-prose">
@@ -151,7 +207,7 @@
       <div class="research-prose">
         <h2>Two races in one</h2>
         <p>Across the field, drivers traded places 309 times, on track or through the pit stops. Almost none of that mixing involved the leaders: only 10 of the 309 swaps crossed between the top eight and the rest. The front group and the midfield were, in effect, running separate races.</p>
-        <p>Each arc below joins two drivers who swapped positions, and thicker arcs mean more swaps. Drivers sit in finishing order, so the two clusters are easy to see. The busiest driver gained 24 places over the afternoon, and the most repeated duel, between two cars a lap down, changed hands 12 times.</p>
+        <p>Each arc below joins two drivers who swapped positions, and thicker arcs mean more swaps. The busiest driver gained 24 places over the afternoon, and the most repeated duel, between two cars a lap down, changed hands 12 times.</p>
       </div>
 
       <figure class="f1-plate" data-reveal>
@@ -160,27 +216,70 @@
       </figure>
 
       <div class="research-prose">
+        <h2>Where they brake</h2>
+        <p>The circuit starts dark. Every dot is the spot where a driver first touched the brake pedal, and they land lap by lap for every car that raced. By the flag, 8,073 dots have gathered into glowing streaks at the braking zones, the busiest of which saw 1,090 brake applications.</p>
+      </div>
+
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/braking-points.jpg" width="1280" height="720" aria-label="Braking Points" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/braking-points.mp4" type="video/mp4">
+          <a href="research/f1/films/braking-points.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>Braking Points · 0:37 · with sound</figcaption>
+      </figure>
+
+      <div class="research-prose">
         <h2>The fastest lap</h2>
-        <p>Verstappen set the fastest lap of the race, 1:27.335, on lap 36, two laps after fitting his last set of soft tyres. The car reports its speed about four times a second, which is enough to draw that lap in detail.</p>
-        <p>First, Yas Marina as a wall: the taller and brighter the wall, the faster the car at that point of the lap.</p>
+        <p>Verstappen set the fastest lap of the race, 1:27.335, on lap 36, two laps after fitting his last set of soft tyres. The cars report speed and pedal data about four times a second, which is enough to rebuild that lap in detail.</p>
+        <p>First, Yas Marina rising as a wall. As a car drives the lap, a wall grows out of the track behind it: the taller and brighter the wall, the faster the car. It peaks at 321 km/h on the long straight and drops to 66 km/h in the slowest corner. The camera then orbits the finished shape.</p>
       </div>
 
-      <figure class="f1-plate" data-reveal>
-        <a href="research/f1/03_speed_skyline.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/03_speed_skyline.svg" alt="The Yas Marina circuit drawn as a ribbon whose height and brightness show speed" width="883" height="571" loading="lazy" decoding="async"></a>
-        <figcaption>Speed around the circuit on Verstappen's fastest lap.</figcaption>
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/speed-skyline.jpg" width="1280" height="720" aria-label="Speed Skyline" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/speed-skyline.mp4" type="video/mp4">
+          <a href="research/f1/films/speed-skyline.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>Speed Skyline · 0:44 · with sound</figcaption>
       </figure>
 
       <div class="research-prose">
-        <p>Next, the same lap wrapped into a circle and compared with Piastri's best, a 1:28.070 on lap 37. Distance from the centre is speed, so the straights bulge outward and the corners bite in. The outer band shows what Verstappen's feet were doing: flat out, or on the brakes.</p>
+        <p>Next, the lap from the cockpit's point of view. Speed, revs, gear, throttle and brake play back in real time as live instruments, synced to a dot on the track map. In 87 seconds Verstappen changes gear 43 times and spends just over half the lap with the throttle flat to the floor.</p>
       </div>
 
-      <figure class="f1-plate f1-plate-narrow" data-reveal>
-        <a href="research/f1/07_lap_fingerprint.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/07_lap_fingerprint.svg" alt="Circular plot of speed around one lap for the two fastest drivers, with a throttle and brake band" width="680" height="696" loading="lazy" decoding="async"></a>
-        <figcaption><span class="f1-key" style="background:#4781D7"></span> Verstappen, 1:27.335 <span class="f1-key" style="background:#F47600"></span> Piastri, 1:28.070 <span class="f1-key" style="background:#3DDC68"></span> Verstappen at full throttle <span class="f1-key" style="background:#FF3B30"></span> Verstappen braking</figcaption>
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/drivers-dashboard.jpg" width="1280" height="720" aria-label="Driver's Dashboard" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/drivers-dashboard.mp4" type="video/mp4">
+          <a href="research/f1/films/drivers-dashboard.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>Driver's Dashboard · 1:36 · with sound</figcaption>
       </figure>
 
       <div class="research-prose">
-        <p>Finally, the lap cut into 25 equal pieces, each painted in the colour of whichever driver covered it faster. Verstappen was quicker in 18 of the 25 and by 0.735 seconds over the whole lap. The piece-by-piece timing is approximate, because of how coarsely the speed is sampled.</p>
+        <p>Wrapped into a circle, where distance from the centre is speed, the lap takes a shape as individual as a fingerprint: straights bulge outward and corners bite in. Verstappen's lap is traced against Piastri's best, a 1:28.070 on lap 37, with an outer band showing where Verstappen is at full throttle or on the brakes. The gap between them grows to 0.735 seconds.</p>
+      </div>
+
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/lap-fingerprint.jpg" width="1280" height="720" aria-label="Fingerprint of a Lap" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/lap-fingerprint.mp4" type="video/mp4">
+          <a href="research/f1/films/lap-fingerprint.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>Fingerprint of a Lap · 0:42 · with sound</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <p>Those two laps never shared the road, but they can be raced against each other. Both start together at the line and run in real time, with Piastri as a ghost car. A chart below shows where the time goes: level for most of the lap, then opening in the final sector. Verstappen reaches the line 0.735 seconds, or 47 metres, ahead.</p>
+      </div>
+
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/ghost-race.jpg" width="1280" height="720" aria-label="Ghost Race" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/ghost-race.mp4" type="video/mp4">
+          <a href="research/f1/films/ghost-race.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>Ghost Race · 1:36 · with sound</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <p>Cut the lap into 25 equal pieces, paint each in the colour of whichever driver covered it faster, and Verstappen takes 18 of the 25. The piece-by-piece timing is approximate, because of how coarsely the speed is sampled.</p>
       </div>
 
       <figure class="f1-plate f1-plate-narrow" data-reveal>
@@ -190,18 +289,21 @@
 
       <div class="research-prose">
         <h2>From grid to flag</h2>
-        <p>The last chart sets the starting grid on the left and the finishing order on the right, with a ribbon following each car from one to the other. Hadjar, on pole, fell seven places to eighth. Oliver Bearman made the biggest climb, from 14th to 10th. Of the 22 starters, 19 finished.</p>
+        <p>Where everyone started, and where they ended up. Each car leaves its grid slot and drives along a ribbon to the place it finished. Verstappen climbs from fourth to first, Oliver Bearman gains four places, and Hadjar falls seven from pole. Of the 22 starters, 19 finished.</p>
       </div>
 
-      <figure class="f1-plate f1-plate-narrow" data-reveal>
-        <a href="research/f1/10_grid_to_flag.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/10_grid_to_flag.svg" alt="Ribbons linking each car's starting grid slot to its finishing position" width="701" height="676" loading="lazy" decoding="async"></a>
-        <figcaption>Each car from its grid slot to its finishing position. <span class="f1-key" style="background:#4781D7"></span> Verstappen.</figcaption>
+      <figure class="f1-plate f1-film" data-reveal>
+        <video controls playsinline preload="none" poster="research/f1/films/grid-to-flag.jpg" width="1280" height="720" aria-label="Grid to Flag" style="display:block;width:100%;height:auto">
+          <source src="research/f1/films/grid-to-flag.mp4" type="video/mp4">
+          <a href="research/f1/films/grid-to-flag.mp4">Download the film (MP4)</a>
+        </video>
+        <figcaption>Grid to Flag · 0:18 · with sound</figcaption>
       </figure>
 
       <div class="research-prose">
         <h2>How it was made</h2>
-        <p>All data come from the open <a href="https://openf1.org" target="_blank" rel="noopener noreferrer">OpenF1</a> API: lap times, stints, pit stops, positions, overtakes, race control messages and car telemetry for the race session. Python scripts download the raw tables, reduce them to one tidy dataset per chart with pandas, and draw every figure with Matplotlib.</p>
-        <p class="research-credit">Analysis and figures: <strong>Rami Alshembari, PhD</strong>.</p>
+        <p>All data come from the open <a href="https://openf1.org" target="_blank" rel="noopener noreferrer">OpenF1</a> API: timing, position and car telemetry for the race session. Python scripts download the raw tables, reduce them to one tidy dataset per chart with pandas, and draw the still figures with Matplotlib. The twelve films were animated in Adobe After Effects from the same data, with music generated with ElevenLabs.</p>
+        <p class="research-credit">Analysis, figures and animation: <strong>Rami Alshembari, PhD</strong>.</p>
       </div>
 
       <nav class="field-page-links" aria-label="Research highlight navigation">

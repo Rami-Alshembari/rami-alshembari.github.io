@@ -57,6 +57,15 @@
   object-fit: contain;
 }
 
+.f1-film {
+  overflow: hidden;
+}
+
+.f1-film video {
+  aspect-ratio: 16 / 9;
+  background: #0b0d12;
+}
+
 .f1-plate-narrow img {
   max-width: 680px;
 }
