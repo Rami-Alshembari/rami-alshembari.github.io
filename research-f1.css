@@ -1,0 +1,94 @@
+/* Abu Dhabi Grand Prix case study: an article with each chart set into
+   the text as a dark plate. Builds on research.css. */
+.f1-event {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5) var(--sp-7);
+  align-items: center;
+  margin: 0 0 var(--sp-6);
+  padding: clamp(var(--sp-5), 3vw, var(--sp-7));
+  background: #0b0d12;
+  color: #f2f0ea;
+}
+
+.f1-event img {
+  width: clamp(96px, 14vw, 150px);
+  height: auto;
+}
+
+.f1-event p {
+  margin: 0;
+}
+
+.f1-event-series,
+.f1-event-meta {
+  color: #b9b6ad;
+  font-size: var(--fs-100);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.f1-event-name {
+  margin-block: var(--sp-1) var(--sp-2) !important;
+  font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* The charts were drawn for a dark ground, so each plate stays dark in both themes. */
+.f1-plate {
+  margin: var(--sp-6) 0 var(--sp-8);
+  background: #0b0d12;
+}
+
+.f1-plate > a {
+  display: grid;
+  place-items: center;
+  padding: clamp(var(--sp-3), 3vw, var(--sp-8));
+}
+
+.f1-plate img {
+  width: 100%;
+  height: auto;
+  max-height: 720px;
+  object-fit: contain;
+}
+
+.f1-plate-narrow img {
+  max-width: 680px;
+}
+
+.f1-plate figcaption {
+  padding: var(--sp-3) clamp(var(--sp-4), 3vw, var(--sp-8)) var(--sp-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #b9b6ad;
+  font-size: var(--fs-200);
+  line-height: 1.6;
+}
+
+.f1-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 5px 0 10px;
+  vertical-align: baseline;
+}
+
+.f1-plate figcaption .f1-key:first-child {
+  margin-left: 0;
+}
+
+.f1-article .research-prose h2 {
+  margin-top: var(--sp-9);
+}
+
+@media print {
+  .f1-plate {
+    break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

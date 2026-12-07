@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js');</script>
+  <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <script>(function(){var p=location.pathname,n=p;if(p.slice(-11)==='/index.html')n=p.slice(0,-10);else if(p.slice(-5)==='.html')n=p.slice(0,-5);if(n!==p)history.replaceState(null,'',n+location.search+location.hash);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A data-visualisation case study: the final race of the 2026 Formula 1 season, rebuilt from open timing and telemetry data into ten charts on strategy, overtaking and one fastest lap.">
+  <meta name="author" content="Rami Alshembari">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <link rel="canonical" href="https://rami-alshembari.github.io/research-f1">
+  <meta property="og:title" content="The 2026 Abu Dhabi Grand Prix in ten charts | Rami Alshembari">
+  <meta property="og:description" content="A data-visualisation case study: the final race of the 2026 Formula 1 season, rebuilt from open timing and telemetry data into ten charts on strategy, overtaking and one fastest lap.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rami-alshembari.github.io/research-f1">
+  <meta property="og:image" content="https://rami-alshembari.github.io/research/f1/cover.jpg">
+  <meta property="og:image:alt" content="Concentric rings showing every driver's tyre stints in the 2026 Abu Dhabi Grand Prix">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rami-alshembari.github.io/research/f1/cover.jpg">
+  <title>The 2026 Abu Dhabi Grand Prix in ten charts | Rami Alshembari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..800;1,400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261202d">
+  <link rel="stylesheet" href="fieldwork.css?v=20261202d">
+  <link rel="stylesheet" href="research.css?v=20261202d">
+  <link rel="stylesheet" href="research-f1.css">
+</head>
+<body class="field-page">
+  <a class="skip-link" href="#main-content">Skip to the article</a>
+
+  <header class="site-nav topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="wordmark" href="/" aria-label="Rami Alshembari, home"><strong>Rami</strong> <span>Alshembari</span></a>
+      <nav class="nav-links" id="site-menu" aria-label="Primary navigation">
+        <a href="/#profile">Profile</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#education">Education</a>
+        <a href="/#publications">Publications</a>
+        <a href="/research" aria-current="location">Research</a>
+        <a href="/fieldtrip">Fieldwork</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="topbar-tools">
+        <a href="https://scholar.google.com/citations?user=D3kNIOEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 1 0 5l8 4 6.5-3.25V11H16V5L8 1Zm-5 7.2V11c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V8.2L8 10.7 3 8.2Z"/></svg></a>
+        <a href="https://uk.linkedin.com/in/rashemb" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M1 5.5h3V15H1zM2.5 .8a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4ZM6 5.5h2.9v1.3c.5-.9 1.6-1.6 3-1.6 2.6 0 3.1 1.7 3.1 4V15h-3V9.9c0-1-.3-1.9-1.4-1.9S9 8.8 9 9.9V15H6z"/></svg></a>
+        <a href="mailto:R.Alshembari@exeter.ac.uk" aria-label="Email"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5"/></svg></a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme" title="Light / dark theme"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1Zm0 1.6v10.8a5.4 5.4 0 0 1 0-10.8Z"/></svg></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <header class="field-masthead">
+    <div class="container field-masthead-inner">
+      <nav class="field-breadcrumb" aria-label="Breadcrumb">
+        <a href="/research">Research highlights</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Abu Dhabi Grand Prix 2026</span>
+      </nav>
+      <p class="field-kicker">Case study · Data visualisation</p>
+      <h1>The 2026 Abu Dhabi Grand Prix in ten charts</h1>
+      <p class="field-lede">The last race of the 2026 Formula 1 season, rebuilt from <strong>open timing and telemetry data</strong>: who was on which tyre, who passed whom, and what one fastest lap looks like.</p>
+      <ul class="field-meta-list" aria-label="Topics">
+        <li>Data science</li>
+        <li>Python</li>
+        <li>OpenF1 data</li>
+        <li>Yas Marina · 6 Dec 2026</li>
+      </ul>
+    </div>
+  </header>
+
+
+  <main class="container field-main" id="main-content">
+    <article class="research-article f1-article">
+
+      <div class="f1-event" data-reveal>
+        <img src="research/f1/yas-marina-outline.svg" alt="Outline of the Yas Marina Circuit" width="102" height="200" decoding="async">
+        <div>
+          <p class="f1-event-series">Formula 1 · 2026 season finale</p>
+          <p class="f1-event-name">Abu Dhabi Grand Prix</p>
+          <p class="f1-event-meta">Yas Marina Circuit · 6 December 2026 · 58 laps</p>
+        </div>
+      </div>
+
+      <dl class="result-grid" data-reveal>
+        <div><dt>Winner</dt><dd>Max Verstappen<small>Red Bull Racing, from 4th on the grid</small></dd></div>
+        <div><dt>Winning margin</dt><dd>1.672 s<small>over Oscar Piastri after 58 laps</small></dd></div>
+        <div><dt>Fastest lap</dt><dd>1:27.335<small>Verstappen, lap 36</small></dd></div>
+        <div><dt>Pit stops</dt><dd>36<small>22 starters, 19 finishers</small></dd></div>
+        <div><dt>Position swaps</dt><dd>309<small>on track or through the pit stops</small></dd></div>
+      </dl>
+
+      <div class="research-prose">
+        <h2>Decided two laps from the end</h2>
+        <p>Max Verstappen won the 2026 Abu Dhabi Grand Prix from fourth on the grid, and he did not lead until lap 57 of 58. After almost an hour and a half of racing he crossed the line 1.672 seconds ahead of Oscar Piastri, with Kimi Antonelli third, 2.3 seconds back. The first eight cars finished within 24 seconds of each other. The ninth was more than 50 seconds further behind.</p>
+        <p>The chart below parks those eight cars along the finishing straight at their official gap to the winner, all drawn to one scale.</p>
+      </div>
+
+      <figure class="f1-plate" data-reveal>
+        <a href="research/f1/09_final_margins.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/09_final_margins.svg" alt="Eight schematic cars spaced along a straight at their finishing gaps" width="720" height="636" loading="lazy" decoding="async"></a>
+        <figcaption>The top eight at the flag, spaced by their gap to the winner. The car shapes are schematic, in each team's colour.</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <h2>Six leaders in 58 laps</h2>
+        <p>Isack Hadjar started on pole but Antonelli led from the first lap until his pit stop on lap 15. George Russell then led for three laps, Piastri for sixteen, Lewis Hamilton for one, and Lando Norris for sixteen more. Piastri took the lead back on lap 52 and held it until Verstappen passed him with two laps to go.</p>
+        <p>Here the whole race is drawn as one turn of a clock. The outer ring is first place and every ring inward is one place further back, so a line moving outward is a car gaining positions.</p>
+      </div>
+
+      <figure class="f1-plate" data-reveal>
+        <a href="research/f1/02_race_clock.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/02_race_clock.svg" alt="Circular chart of race position through 58 laps, the winner's line reaching the outer ring on lap 57" width="717" height="690" loading="lazy" decoding="async"></a>
+        <figcaption>Race position through all 58 laps, read clockwise. <span class="f1-key" style="background:#4781D7"></span> Verstappen. Dashed lines are each team's second car.</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <h2>Two ways to run the race</h2>
+        <p>The lead changed hands so often because the front-runners split on strategy. Verstappen, both Mercedes and both Ferraris stopped twice, running soft tyres, then mediums, then softs again. The two McLarens stopped only once: Piastri stayed out on his first set of softs for 34 laps and Norris for 31, each then running mediums to the end.</p>
+        <p>In the next chart each ring is one driver, with the winner on the outside. Read clockwise from the gap: each arc is a stint on one set of tyres and each break is a pit stop. There were 36 stops in all.</p>
+      </div>
+
+      <figure class="f1-plate" data-reveal>
+        <a href="research/f1/01_tyre_wheel.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/01_tyre_wheel.svg" alt="Concentric rings, one per driver, coloured by tyre compound through the race" width="722" height="691" loading="lazy" decoding="async"></a>
+        <figcaption>Tyre stints for every driver. <span class="f1-key" style="background:#FF3B30"></span> Soft <span class="f1-key" style="background:#FFD12E"></span> Medium <span class="f1-key" style="background:#F2F2F2"></span> Hard</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <p>To see what those choices cost and gained, every car is measured against a phantom that laps at the winner's average pace, 1:30.639, from lights to flag. A rising line is a car going faster than the phantom and a falling line slower. The cliffs are pit stops, and the dips the whole field shares are the two virtual safety cars, on lap 2 and on laps 38 and 39.</p>
+        <p>Verstappen made his second stop on lap 34 and spent the last 24 laps on fresh soft tyres, closing on the one-stopping McLarens ahead. His line climbs steadily to meet Piastri's at the very end.</p>
+      </div>
+
+      <figure class="f1-plate" data-reveal>
+        <a href="research/f1/06_race_trace.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/06_race_trace.svg" alt="Lines showing each car's gap to a phantom car running at the winner's average pace" width="787" height="635" loading="lazy" decoding="async"></a>
+        <figcaption>Gap to a phantom car at the winner's average pace, for the 13 cars that finished on the lead lap. <span class="f1-key" style="background:#4781D7"></span> Verstappen.</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <h2>Every lap at once</h2>
+        <p>The race produced 1,154 timed laps. Below, each one is a single tile: one row per car, one column per lap, bright for a quick lap and dark for a slow one. The two dark columns are the virtual safety cars. Dark single tiles with a dot are pit stops. The picture brightens from left to right as the cars burn off fuel and get lighter.</p>
+      </div>
+
+      <figure class="f1-plate" data-reveal>
+        <a href="research/f1/04_race_barcode.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/04_race_barcode.svg" alt="Grid of tiles, one per lap per car, coloured by lap time" width="1126" height="651" loading="lazy" decoding="async"></a>
+        <figcaption>Every lap time of the race. Rows are cars in finishing order; columns are laps 1 to 58.</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <h2>Two races in one</h2>
+        <p>Across the field, drivers traded places 309 times, on track or through the pit stops. Almost none of that mixing involved the leaders: only 10 of the 309 swaps crossed between the top eight and the rest. The front group and the midfield were, in effect, running separate races.</p>
+        <p>Each arc below joins two drivers who swapped positions, and thicker arcs mean more swaps. Drivers sit in finishing order, so the two clusters are easy to see. The busiest driver gained 24 places over the afternoon, and the most repeated duel, between two cars a lap down, changed hands 12 times.</p>
+      </div>
+
+      <figure class="f1-plate" data-reveal>
+        <a href="research/f1/05_overtake_arcs.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/05_overtake_arcs.svg" alt="Arcs joining pairs of drivers who swapped positions during the race" width="747" height="534" loading="lazy" decoding="async"></a>
+        <figcaption>Position swaps between every pair of drivers. Arcs above the line were gained by the car that finished ahead; arcs below, by the car that finished behind.</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <h2>The fastest lap</h2>
+        <p>Verstappen set the fastest lap of the race, 1:27.335, on lap 36, two laps after fitting his last set of soft tyres. The car reports its speed about four times a second, which is enough to draw that lap in detail.</p>
+        <p>First, Yas Marina as a wall: the taller and brighter the wall, the faster the car at that point of the lap.</p>
+      </div>
+
+      <figure class="f1-plate" data-reveal>
+        <a href="research/f1/03_speed_skyline.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/03_speed_skyline.svg" alt="The Yas Marina circuit drawn as a ribbon whose height and brightness show speed" width="883" height="571" loading="lazy" decoding="async"></a>
+        <figcaption>Speed around the circuit on Verstappen's fastest lap.</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <p>Next, the same lap wrapped into a circle and compared with Piastri's best, a 1:28.070 on lap 37. Distance from the centre is speed, so the straights bulge outward and the corners bite in. The outer band shows what Verstappen's feet were doing: flat out, or on the brakes.</p>
+      </div>
+
+      <figure class="f1-plate f1-plate-narrow" data-reveal>
+        <a href="research/f1/07_lap_fingerprint.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/07_lap_fingerprint.svg" alt="Circular plot of speed around one lap for the two fastest drivers, with a throttle and brake band" width="680" height="696" loading="lazy" decoding="async"></a>
+        <figcaption><span class="f1-key" style="background:#4781D7"></span> Verstappen, 1:27.335 <span class="f1-key" style="background:#F47600"></span> Piastri, 1:28.070 <span class="f1-key" style="background:#3DDC68"></span> Verstappen at full throttle <span class="f1-key" style="background:#FF3B30"></span> Verstappen braking</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <p>Finally, the lap cut into 25 equal pieces, each painted in the colour of whichever driver covered it faster. Verstappen was quicker in 18 of the 25 and by 0.735 seconds over the whole lap. The piece-by-piece timing is approximate, because of how coarsely the speed is sampled.</p>
+      </div>
+
+      <figure class="f1-plate f1-plate-narrow" data-reveal>
+        <a href="research/f1/08_corner_owners.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/08_corner_owners.svg" alt="Track map split into 25 pieces coloured by which of two drivers was faster" width="329" height="632" loading="lazy" decoding="async"></a>
+        <figcaption>Who was faster where, on each driver's best lap. <span class="f1-key" style="background:#4781D7"></span> Verstappen <span class="f1-key" style="background:#F47600"></span> Piastri</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <h2>From grid to flag</h2>
+        <p>The last chart sets the starting grid on the left and the finishing order on the right, with a ribbon following each car from one to the other. Hadjar, on pole, fell seven places to eighth. Oliver Bearman made the biggest climb, from 14th to 10th. Of the 22 starters, 19 finished.</p>
+      </div>
+
+      <figure class="f1-plate f1-plate-narrow" data-reveal>
+        <a href="research/f1/10_grid_to_flag.svg" target="_blank" rel="noopener noreferrer"><img src="research/f1/10_grid_to_flag.svg" alt="Ribbons linking each car's starting grid slot to its finishing position" width="701" height="676" loading="lazy" decoding="async"></a>
+        <figcaption>Each car from its grid slot to its finishing position. <span class="f1-key" style="background:#4781D7"></span> Verstappen.</figcaption>
+      </figure>
+
+      <div class="research-prose">
+        <h2>How it was made</h2>
+        <p>All data come from the open <a href="https://openf1.org" target="_blank" rel="noopener noreferrer">OpenF1</a> API: lap times, stints, pit stops, positions, overtakes, race control messages and car telemetry for the race session. Python scripts download the raw tables, reduce them to one tidy dataset per chart with pandas, and draw every figure with Matplotlib.</p>
+        <p class="research-credit">Analysis and figures: <strong>Rami Alshembari, PhD</strong>.</p>
+      </div>
+
+      <nav class="field-page-links" aria-label="Research highlight navigation">
+        <a href="/research">&larr; All research highlights</a>
+        <a href="/">Return to CV &rarr;</a>
+      </nav>
+
+    </article>
+  </main>
+
+  <footer class="site-footer field-footer" id="contact">
+    <div class="container footer-inner" data-reveal>
+      <div>
+        <p class="footer-title">Data analysis and visualisation in Python.</p>
+        <a class="footer-email" href="mailto:R.Alshembari@exeter.ac.uk">R.Alshembari@exeter.ac.uk &rarr;</a>
+      </div>
+      <div class="footer-meta">
+        <p>Rami Alshembari · <span data-year>2026</span></p>
+        <a href="/research">All research highlights &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261202d" defer></script>
+</body>
+</html>
