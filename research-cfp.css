@@ -1,0 +1,40 @@
+/* Child food poverty article: charts set into the text on the warm ground
+   they were drawn for. Builds on research.css. */
+.cfp-plate {
+  margin: var(--sp-6) 0 var(--sp-8);
+  border: 1px solid var(--line);
+  background: #fbf7f0;
+}
+
+.cfp-plate > a {
+  display: block;
+  padding: clamp(var(--sp-2), 1.5vw, var(--sp-5));
+}
+
+.cfp-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cfp-plate figcaption {
+  padding: var(--sp-3) clamp(var(--sp-4), 3vw, var(--sp-6)) var(--sp-4);
+  border-top: 1px solid #e6dfd2;
+  color: #5e5d59;
+  font-size: var(--fs-200);
+  line-height: 1.6;
+}
+
+.cfp-article .research-prose h2 {
+  margin-top: var(--sp-9);
+}
+
+.cfp-article .research-prose:first-child h2 {
+  margin-top: 0;
+}
+
+@media print {
+  .cfp-plate {
+    break-inside: avoid;
+  }
+}
