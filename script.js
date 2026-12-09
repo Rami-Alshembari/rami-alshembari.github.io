@@ -319,3 +319,23 @@ if (sectionTargets.length) {
 
   sync();
 })();
+
+/* ---------------------------------------------------------------------------
+   Copy-link buttons on article share bars
+   --------------------------------------------------------------------------- */
+(() => {
+  document.querySelectorAll('[data-copy-link]').forEach((button) => {
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      const url = button.getAttribute('data-copy-link') || window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        button.textContent = 'Link copied';
+      } catch (e) {
+        window.prompt('Copy this link:', url);
+        return;
+      }
+      window.setTimeout(() => { button.textContent = label; }, 2000);
+    });
+  });
+})();

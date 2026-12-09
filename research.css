@@ -575,3 +575,79 @@ html:not(.js) .coh-scene img { position: static; }
   aspect-ratio: 16 / 9;
   background: #000;
 }
+
+/* Share links at the foot of an article. */
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-6);
+  align-items: center;
+  margin-top: var(--sp-8);
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--line);
+}
+
+.share-bar-label {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--fs-100);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.share-bar-label::after {
+  width: 26px;
+  height: 1px;
+  background: var(--brand);
+  content: "";
+}
+
+.share-bar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.share-bar-links a,
+.share-bar-links button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-100);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.share-bar-links a:hover,
+.share-bar-links button:hover {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.share-bar + .field-page-links {
+  margin-top: 0;
+}
+
+html:not(.js) .share-bar-links button {
+  display: none;
+}
+
+@media print {
+  .share-bar {
+    display: none;
+  }
+}
