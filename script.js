@@ -89,8 +89,11 @@ if (sectionTargets.length) {
     ).observe(sentinel);
   }
 
-  if (stillPreferred.matches) return;
+  // The polish pass dropped per-element scroll reveals: content is simply there.
+  document.querySelectorAll('[data-reveal], [data-reveal-group], .section-body, .timeline, .section-heading, .sidebar-heading, .gallery-grid figure, .campaign-card').forEach((el) => el.classList.add('is-visible'));
+  return;
 
+  // eslint-disable-next-line no-unreachable
   const targets = [
     ...document.querySelectorAll(
       '[data-reveal], [data-reveal-group], .section-body, .timeline, .section-heading, .sidebar-heading, .gallery-grid figure, .campaign-card',

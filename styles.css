@@ -227,7 +227,7 @@ ol {
   border-radius: 0;
   background: var(--ink);
   color: var(--paper);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -296,10 +296,8 @@ ol {
 .eyebrow {
   margin-bottom: var(--sp-1);
   color: var(--accent-dark);
-  font-size: var(--fs-100);
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
+  font-size: var(--fs-200);
+  font-weight: 600;
 }
 
 .identity h1 {
@@ -307,7 +305,7 @@ ol {
   color: var(--ink);
   /* Continuous across every width — no breakpoint jump. */
   font-size: clamp(2.5rem, 1.92rem + 2.48vw, 4.15rem);
-  font-weight: 700;
+  font-weight: 600;
   /* Tracking loosens as the type shrinks. */
   letter-spacing: -0.045em;
   line-height: 1.03;
@@ -336,10 +334,8 @@ ol {
   border-radius: 0;
   background: var(--tag);
   color: var(--ink-soft);
-  font-size: var(--fs-100);
+  font-size: var(--fs-200);
   font-weight: 600;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
 }
 
 .contact-panel {
@@ -374,10 +370,8 @@ ol {
 
 .contact-list span {
   color: var(--ink-soft);
-  font-size: var(--fs-100);
+  font-size: var(--fs-200);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .contact-list strong {
@@ -404,7 +398,7 @@ ol {
 
 .nav-inner {
   display: flex;
-  min-height: 54px;
+  min-height: 56px;
   align-items: center;
   gap: var(--sp-6);
 }
@@ -420,7 +414,7 @@ ol {
   place-items: center;
   color: var(--paper);
   font-size: var(--fs-100);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-decoration: none;
 }
@@ -451,13 +445,11 @@ ol {
 
 .nav-links a {
   position: relative;
-  padding: 17px 0 15px;
+  padding: 16px 0 16px;
   color: var(--muted);
   font-size: var(--fs-200);
   font-weight: 600;
-  letter-spacing: 0.055em;
   text-decoration: none;
-  text-transform: uppercase;
   white-space: nowrap;
   transition: color var(--dur-fast) var(--ease);
 }
@@ -527,7 +519,7 @@ ol {
   background: var(--panel-2);
   color: var(--accent-dark);
   font-size: var(--fs-100);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
 }
 
@@ -536,7 +528,7 @@ ol {
   margin: 0;
   color: var(--ink-soft);
   font-size: var(--fs-700);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.2;
 }
@@ -619,7 +611,7 @@ ol {
 .timeline-meta .date-range {
   color: var(--accent-dark);
   font-size: var(--fs-200);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
@@ -669,7 +661,7 @@ ol {
   left: 0;
   color: var(--magma);
   content: "–";
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .keywords {
@@ -701,10 +693,8 @@ ol {
 
 .publication-year {
   color: var(--muted);
-  font-size: var(--fs-100);
-  font-weight: 700;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
+  font-size: var(--fs-200);
+  font-weight: 600;
 }
 
 .publication-list p {
@@ -833,16 +823,13 @@ ol {
 }
 
 .field-links > a:not(.all-fieldwork):hover {
-  transform: translateY(-2px);
   box-shadow: var(--shadow);
 }
 
 .field-links span {
   color: var(--muted);
-  font-size: var(--fs-100);
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: var(--fs-200);
+  font-weight: 600;
 }
 
 .field-links strong {
@@ -885,10 +872,8 @@ ol {
 
 .compact-list time {
   color: var(--magma);
-  font-size: var(--fs-100);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: var(--fs-200);
+  font-weight: 600;
 }
 
 .compact-list strong {
@@ -921,7 +906,7 @@ ol {
 
 .year-list time {
   color: var(--accent-dark);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .compact-dashes {
@@ -1005,7 +990,7 @@ ol {
   min-height: 44px;
   color: var(--accent-dark);
   font-size: var(--fs-400);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 
@@ -1489,10 +1474,10 @@ body {
 }
 
 .topbar .nav-links a {
-  padding: 26px 0 24px;
+  padding: 24px 0 24px;
   color: var(--ink);
   font-size: 0.66rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.07em;
 }
 
@@ -1603,7 +1588,7 @@ html:not(.js) .theme-toggle {
   }
 
   .js .topbar .nav-links a {
-    padding: 15px 0;
+    padding: 16px 0;
     border-top: 1px solid var(--line-light);
     font-size: var(--fs-200);
   }
@@ -1735,9 +1720,7 @@ html:not(.js) .theme-toggle {
   margin-bottom: var(--sp-1);
   color: var(--ink);
   font-size: var(--fs-200);
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -1796,17 +1779,15 @@ html:not(.js) .theme-toggle {
 
 .slide-facts dt {
   color: var(--muted);
-  font-size: var(--fs-100);
+  font-size: var(--fs-200);
   font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 
 .slide-facts dd {
   margin: 0;
   color: var(--ink);
   font-size: var(--fs-200);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .slide-facts a {
@@ -1824,11 +1805,9 @@ html:not(.js) .theme-toggle {
   align-items: center;
   gap: var(--sp-2);
   color: var(--accent);
-  font-size: var(--fs-100);
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-200);
+  font-weight: 600;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .slide-cta span {
@@ -1928,11 +1907,9 @@ html:not(.js) .hero-controls {
   color: var(--brand-ink);
   cursor: pointer;
   font: inherit;
-  font-size: var(--fs-100);
+  font-size: var(--fs-200);
   font-weight: 800;
-  letter-spacing: 0.07em;
   pointer-events: auto;
-  text-transform: uppercase;
   transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
 }
 
@@ -1997,7 +1974,7 @@ html:not(.js) .hero-controls {
     position: absolute;
     top: 0;
     margin: 0;
-    padding: 3px var(--sp-2);
+    padding: 4px var(--sp-2);
     background: var(--paper);
     font-size: var(--fs-100);
     transform: translateY(-190%);
@@ -2054,16 +2031,14 @@ html:not(.js) .hero-controls {
   background: none;
   color: var(--accent);
   font-size: var(--fs-500);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0;
 }
 
 .section-heading h2,
 .sidebar-heading h2 {
   color: var(--ink);
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .section-heading h2 {
@@ -2087,20 +2062,18 @@ html:not(.js) .hero-controls {
 
 .section-action {
   color: var(--ink);
-  font-size: var(--fs-100);
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: var(--fs-200);
+  font-weight: 600;
 }
 
 .timeline-content h3 {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .timeline-meta time,
 .timeline-meta .date-range {
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .publication-list a {
@@ -2117,7 +2090,7 @@ html:not(.js) .hero-controls {
 .compact-list time,
 .year-list time {
   color: var(--accent);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .dash-list li::before {
@@ -2130,8 +2103,6 @@ html:not(.js) .hero-controls {
   background: none;
   color: var(--ink);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .field-links > a:not(.all-fieldwork) {
@@ -2146,20 +2117,16 @@ html:not(.js) .hero-controls {
 
 .field-links strong {
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .all-fieldwork,
 .field-links small {
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .profile-link-grid a {
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .profile-link-grid a:hover {
@@ -2179,7 +2146,7 @@ html:not(.js) .hero-controls {
 }
 
 .footer-title {
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -2213,6 +2180,361 @@ html:not(.js) .hero-controls {
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Polish pass
+   Crimson is kept for page titles, the one link that matters in a block and
+   the cover's "next" tag. Labels are sentence case, set in ink or grey.
+   Selectors carry an html prefix so they hold over the page stylesheets
+   that load after this file.
+   ========================================================================== */
+
+/* --- colour: quiet chrome ---------------------------------------------- */
+html .section-number,
+html .sidebar-heading > span,
+html .publication-year,
+html .compact-list time,
+html .year-list time,
+html .campaign-date,
+html .highlight-card-kicker,
+html .figure-index,
+html .timeline-meta .date-range {
+  color: var(--muted);
+}
+
+html .dash-list li::before {
+  color: var(--muted-soft);
+}
+
+html .field-breadcrumb a,
+html .slide-facts a:hover,
+html .topbar .nav-links a:hover {
+  color: var(--ink);
+}
+
+html .field-breadcrumb a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25em;
+}
+
+html .timeline-item::before {
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+html .availability {
+  border-left-color: var(--line);
+  background: var(--panel);
+  color: var(--ink-body);
+}
+
+html .profile-link-grid a:hover,
+html .share-bar-links a:hover,
+html .share-bar-links button:hover {
+  border-color: var(--ink);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+html .campaign-card:hover,
+html .highlight-card:hover,
+html .field-links > a:not(.all-fieldwork):hover {
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+html .site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html .site-footer .footer-email,
+html .site-footer .footer-meta p,
+html .site-footer .footer-meta a,
+html .site-footer .field-footer-copy {
+  color: var(--ink);
+}
+
+html .site-footer .footer-meta p,
+html .site-footer .footer-meta a {
+  color: var(--muted);
+}
+
+html .site-footer .footer-email {
+  color: var(--accent);
+}
+
+html .site-footer :focus-visible {
+  outline-color: var(--accent);
+}
+
+/* --- type: sentence case, size before weight ---------------------------- */
+html .section-heading h2 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+html .sidebar-heading h2 {
+  font-size: var(--fs-500);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html .section-number {
+  font-size: var(--fs-300);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+html .topbar .nav-links a {
+  font-size: var(--fs-300);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html .slide-kicker,
+html .field-kicker {
+  font-size: var(--fs-300);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html .slide-facts dt,
+html .expedition-facts dt,
+html .result-grid dt,
+html .contact-list span {
+  color: var(--muted);
+  font-size: var(--fs-200);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html .slide-facts dd {
+  font-size: var(--fs-300);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+html .slide-cta,
+html .section-action,
+html .campaign-card-link,
+html .highlight-card-link,
+html .field-page-links a,
+html .all-fieldwork,
+html .field-links small {
+  font-size: var(--fs-300);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html .campaign-card-link,
+html .highlight-card-link,
+html .field-page-links a,
+html .section-action {
+  color: var(--ink);
+}
+
+html .campaign-card:hover .campaign-card-link,
+html .highlight-card:hover .highlight-card-link,
+html .field-page-links a:hover,
+html .section-action:hover {
+  color: var(--accent);
+}
+
+html .campaign-card h3,
+html .highlight-card h3,
+html .field-film-text h3,
+html .timeline-content h3 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+html .field-film-text h3 {
+  line-height: 1.15;
+}
+
+html .keywords {
+  font-style: normal;
+}
+
+html .hero-tag {
+  font-size: var(--fs-300);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html .publication-year,
+html .compact-list time,
+html .year-list time,
+html .gallery-count,
+html .gallery-grid figcaption {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- details: tags become quiet text ------------------------------------ */
+html .tag-list,
+html .field-meta-list,
+html .discipline-list {
+  gap: var(--sp-1) 0;
+}
+
+html .tag-list li,
+html .field-meta-list li,
+html .discipline-list li {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--fs-300);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+html .tag-list li + li::before,
+html .field-meta-list li + li::before,
+html .discipline-list li + li::before {
+  margin-inline: var(--sp-2);
+  color: var(--line);
+  content: "/";
+}
+
+html .resume-sidebar .tag-list {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+html .resume-sidebar .tag-list li + li::before {
+  content: none;
+}
+
+/* --- research lists: one lead, then a compact index ---------------------- */
+html .highlight-index {
+  margin: var(--sp-6) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+html .highlight-index li {
+  border-bottom: 1px solid var(--line);
+}
+
+html .highlight-index a {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  gap: var(--sp-5);
+  align-items: center;
+  padding: var(--sp-4) 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+html .highlight-index img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  background: var(--panel);
+}
+
+html .highlight-index-kicker {
+  display: block;
+  margin-bottom: var(--sp-1);
+  color: var(--muted);
+  font-size: var(--fs-200);
+  font-weight: 500;
+}
+
+html .highlight-index-title {
+  display: block;
+  font-size: var(--fs-600);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+html .highlight-index-go {
+  color: var(--muted);
+  font-size: var(--fs-500);
+  transition: color var(--dur-fast) var(--ease), transform var(--dur) var(--ease);
+}
+
+html .highlight-index a:hover .highlight-index-title,
+html .highlight-index a:hover .highlight-index-go {
+  color: var(--accent);
+}
+
+html .highlight-index a:hover .highlight-index-go {
+  transform: translateX(4px);
+}
+
+@media (max-width: 560px) {
+  html .highlight-index a {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--sp-4);
+  }
+
+  html .highlight-index img {
+    width: 72px;
+    height: 56px;
+  }
+
+  html .highlight-index-go {
+    display: none;
+  }
+}
+
+/* --- motion: one entrance, no per-card reveals -------------------------- */
+html.js [data-reveal],
+html.js [data-reveal-group] > *,
+html.js .section-heading,
+html.js .sidebar-heading,
+html.js .gallery-grid figure,
+html.js .campaign-card,
+html.js .section-heading .section-number,
+html.js .sidebar-heading > span {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html.js .section-body,
+html.js .field-section-body {
+  border-left-color: var(--line);
+}
+
+html.js .section-body::before,
+html.js .field-section-body::before {
+  display: none;
+}
+
+html.js .timeline-item::before,
+html.js .timeline.is-visible .timeline-item::before {
+  transform: translateX(-50%);
+  transition: none;
+}
+
+html.js .identity > *,
+html.js .contact-panel,
+html.js .field-masthead-inner > * {
+  animation: none;
+}
+
+html.js main {
+  animation: rise var(--dur-enter) var(--ease) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js main {
+    animation: none;
+  }
+}
+
 
 @media print {
   @page {
@@ -2323,12 +2645,12 @@ html:not(.js) .hero-controls {
   }
 
   .professional-title {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     font-size: 10.5pt;
   }
 
   .discipline-list li {
-    padding: 2px 5px;
+    padding: 2px 4px;
     font-size: 6.5pt;
   }
 
