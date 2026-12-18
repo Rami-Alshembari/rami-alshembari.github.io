@@ -46,7 +46,7 @@
    Equations and parameter lines
    --------------------------------------------------------------------------- */
 .pinn-eq {
-  max-width: 72ch;
+  max-width: 48.02em;
   margin: var(--sp-5) 0;
   padding: clamp(var(--sp-4), 3vw, var(--sp-5));
   overflow-x: auto;
@@ -85,7 +85,7 @@
 
 .pinn-eq-note {
   display: block;
-  max-width: 72ch;
+  max-width: 48.02em;
   margin: calc(var(--sp-5) * -0.5) 0 var(--sp-5);
   color: var(--muted);
   font-size: var(--fs-200);
@@ -99,7 +99,7 @@
 }
 
 .pinn-specline {
-  max-width: 72ch;
+  max-width: 48.02em;
   margin: var(--sp-4) 0;
   padding: var(--sp-3) var(--sp-4);
   border: 1px solid var(--line-light);
@@ -148,7 +148,7 @@
 }
 
 .rfig-intro {
-  max-width: 74ch;
+  max-width: 49.36em;
   margin: 0 0 var(--sp-4);
   color: var(--ink-body);
   font-size: var(--fs-400);
@@ -164,6 +164,7 @@
 }
 
 .rfig-stage {
+  container-type: inline-size;
   padding: clamp(var(--sp-4), 3vw, var(--sp-6));
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -182,7 +183,7 @@
 
 .rfig figcaption {
   margin-top: var(--sp-3);
-  max-width: 74ch;
+  max-width: 49.36em;
   color: var(--muted);
   font-size: var(--fs-200);
   line-height: 1.55;
@@ -208,5 +209,33 @@
 @media (max-width: 600px) {
   .pinn-eq {
     font-size: var(--fs-200);
+  }
+}
+
+/* Reserve each chart's drawn height before D3 renders it, so the article
+   does not grow under the reader. Heights measured from the rendered charts. */
+.rfig-stage [data-viz="nn-explainer"] {
+  min-height: 703px;
+}
+
+.rfig-stage [data-viz="flow-evolution"] {
+  min-height: 356px;
+}
+
+@container (min-width: 314px) {
+  .rfig-stage [data-viz="flow-evolution"] {
+    min-height: 242px;
+  }
+}
+
+@container (min-width: 478px) {
+  .rfig-stage [data-viz="flow-evolution"] {
+    min-height: calc((100cqi - 28px) / 3 * 0.4957 + 53px);
+  }
+}
+
+@container (min-width: 801px) {
+  .rfig-stage [data-viz="nn-explainer"] {
+    min-height: 385px;
   }
 }

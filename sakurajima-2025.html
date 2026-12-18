@@ -8,7 +8,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sakurajima Volcano field campaign in Kagoshima, Japan in May 2025, supporting collaborative research and active-volcano observations.">
   <meta name="author" content="Rami Alshembari">
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f2">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111110">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -37,9 +39,7 @@
     <div class="container topbar-inner">
       <a class="wordmark" href="/" aria-label="Rami Alshembari, home"><strong>Rami</strong> <span>Alshembari</span></a>
       <nav class="nav-links" id="site-menu" aria-label="Primary navigation">
-        <a href="/#profile">Profile</a>
-        <a href="/#experience">Experience</a>
-        <a href="/#education">Education</a>
+        <a href="/#profile">CV</a>
         <a href="/#publications">Publications</a>
         <a href="/research">Research</a>
         <a href="/fieldtrip" aria-current="location">Fieldwork</a>
@@ -55,23 +55,28 @@
     </div>
   </header>
 
-  <header class="field-masthead">
+  <header class="field-masthead field-cover">
     <div class="container field-masthead-inner">
       <nav class="field-breadcrumb" aria-label="Breadcrumb">
         <a href="/fieldtrip">Fieldwork</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">Japan · May 2025</span>
       </nav>
-      <p class="field-kicker">Field journal · Japan · May 2025</p>
-      <h1>Sakurajima · Field Campaign 2025</h1>
-      <p class="field-lede">Field campaign to Sakurajima Volcano in Kagoshima, Japan in May 2025 to support collaborative research and collect data at one of the world's most active volcanoes.</p>
-      <ul class="field-meta-list" aria-label="Campaign topics">
-        <li>Japan</li>
-        <li>Sakurajima</li>
-        <li>Active volcano</li>
-        <li>Field research</li>
-        <li>May 2025</li>
-      </ul>
+      <div class="field-cover-text">
+        <p class="field-kicker">Field journal · Japan · May 2025</p>
+        <h1>Sakurajima&nbsp;· Field Campaign 2025</h1>
+        <p class="field-lede">Field campaign to Sakurajima Volcano in Kagoshima, Japan in May 2025 to support collaborative research and collect data at one of the world's most active volcanoes.</p>
+        <ul class="field-meta-list" aria-label="Campaign topics">
+          <li>Japan</li>
+          <li>Sakurajima</li>
+          <li>Active volcano</li>
+          <li>Field research</li>
+          <li>May 2025</li>
+        </ul>
+      </div>
+      <div class="field-cover-media">
+        <img srcset="thumbs/Sakurajima/IMG_7471.jpg 700w, Sakurajima/IMG_7471.jpg 1200w" sizes="(max-width: 760px) 92vw, 60vw" src="Sakurajima/IMG_7471.jpg" alt="An ash plume rising from the summit of Sakurajima" width="1200" height="900" fetchpriority="high" decoding="async" style="object-position: 50% 45%">
+      </div>
     </div>
   </header>
 
@@ -79,7 +84,6 @@
   <main class="container field-main" id="main-content">
     <section class="field-section" aria-labelledby="overview-heading">
       <div class="section-heading">
-        <span class="section-number" aria-hidden="true">01</span>
         <h2 id="overview-heading">Campaign overview</h2>
       </div>
       <div class="field-section-body">
@@ -108,7 +112,6 @@
 
     <section class="field-section" id="film" aria-labelledby="film-heading">
       <div class="section-heading">
-        <span class="section-number" aria-hidden="true">02</span>
         <h2 id="film-heading">Field film</h2>
       </div>
       <div class="field-section-body">
@@ -145,7 +148,6 @@
     <section class="field-section" id="gallery" aria-labelledby="gallery-heading">
       <div class="gallery-heading-row">
         <div class="section-heading">
-          <span class="section-number" aria-hidden="true">03</span>
           <h2 id="gallery-heading">Photo gallery</h2>
         </div>
         <span class="gallery-count">50 photographs</span>
@@ -458,7 +460,6 @@
     <section class="field-section" id="stills" aria-labelledby="stills-heading">
       <div class="gallery-heading-row">
         <div class="section-heading">
-          <span class="section-number" aria-hidden="true">04</span>
           <h2 id="stills-heading">Japan in stills</h2>
         </div>
         <span class="gallery-count">40 photographs</span>

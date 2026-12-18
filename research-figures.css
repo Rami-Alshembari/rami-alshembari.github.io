@@ -50,8 +50,10 @@
   transition: background-color var(--dur-fast) var(--ease);
 }
 
-.tl-arrow:hover {
-  background: rgba(0, 0, 0, 0.7);
+@media (hover: hover) and (pointer: fine) {
+  .tl-arrow:hover {
+    background: rgba(0, 0, 0, 0.7);
+  }
 }
 
 .tl-arrow-prev { left: 8px; }
@@ -71,7 +73,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  font-family: "Montserrat", system-ui, sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
 }
 
 .tl-city {
@@ -151,7 +153,7 @@
 .tl-side {
   display: grid;
   gap: var(--sp-5);
-  max-width: 52ch;
+  max-width: 34.68em;
   font-size: var(--fs-300);
 }
 
@@ -214,9 +216,11 @@
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
-.tl-transport button.is-play:hover {
-  background: var(--magma);
-  color: #fff;
+@media (hover: hover) and (pointer: fine) {
+  .tl-transport button.is-play:hover {
+    background: var(--magma);
+    color: #fff;
+  }
 }
 
 .tl-transport .tl-count {
@@ -262,8 +266,10 @@
   background: var(--ink);
 }
 
-.tl-bar:hover i {
-  background: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .tl-bar:hover i {
+    background: var(--accent);
+  }
 }
 
 .tl-axis {
@@ -374,7 +380,7 @@
 .fig-panel-plot :is(svg, figure) {
   background: transparent !important;
   color: var(--ink-body);
-  font-family: "Montserrat", system-ui, sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
   max-width: 100%;
   height: auto;
 }
@@ -392,7 +398,7 @@
 /* Plot tooltips */
 .fig-panel-plot g[aria-label="tip"] text,
 .fig-panel-plot g[aria-label="tip"] tspan {
-  font-family: "Montserrat", system-ui, sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
 }
 
 .fig-lab-legend {
@@ -512,7 +518,7 @@
 
 .chrono-plot :is(svg, figure) {
   background: transparent;
-  font-family: "Montserrat", system-ui, sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
   max-width: 100%;
   height: auto;
 }
@@ -551,9 +557,14 @@
   transition: background-color var(--dur-fast) var(--ease);
 }
 
-.chrono-op:hover,
 .chrono-op.is-active {
   background: var(--panel-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chrono-op:hover {
+    background: var(--panel-2);
+  }
 }
 
 .chrono-op-n {
@@ -602,7 +613,7 @@
 
 .pop-legend :is(svg, figure) {
   background: transparent;
-  font-family: "Montserrat", system-ui, sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
 }
 
 .pop-legend figure { margin: 0; }
@@ -779,7 +790,7 @@
 
 .pop-plot :is(svg, figure) {
   background: transparent;
-  font-family: "Montserrat", system-ui, sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
   max-width: 100%;
   height: auto;
 }
@@ -812,7 +823,7 @@
 
 .onset-legend :is(svg, figure) {
   background: transparent;
-  font-family: "Montserrat", system-ui, sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
 }
 .onset-legend figure { margin: 0; }
 
@@ -842,9 +853,11 @@
   cursor: pointer;
 }
 
-.onset-milestones button:hover {
-  border-color: var(--accent);
-  color: var(--accent-dark);
+@media (hover: hover) and (pointer: fine) {
+  .onset-milestones button:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
 }
 
 .onset-frame {
@@ -925,7 +938,7 @@
   display: grid;
   gap: var(--sp-3);
   align-content: start;
-  max-width: 44ch;
+  max-width: 29.35em;
 }
 
 .onset-transport {
@@ -950,7 +963,9 @@
   font-weight: 600;
   cursor: pointer;
 }
-.onset-transport button:hover { border-color: var(--accent); color: var(--accent-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .onset-transport button:hover { border-color: var(--accent); color: var(--accent-dark); }
+}
 .onset-transport button.is-play { min-width: 92px; border-color: var(--magma); color: var(--magma); }
 
 .onset-slider {
@@ -1210,7 +1225,7 @@
 
 .dmg-plot :is(svg, figure) {
   background: transparent;
-  font-family: "Montserrat", system-ui, sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", system-ui, sans-serif;
   max-width: 100%;
   height: auto;
 }
@@ -1248,7 +1263,7 @@
 }
 
 .rfx-intro {
-  max-width: 74ch;
+  max-width: 49.36em;
   margin: 0 0 var(--sp-5);
   color: var(--muted);
   font-size: var(--fs-300);

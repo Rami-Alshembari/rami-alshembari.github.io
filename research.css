@@ -9,7 +9,7 @@
 .research-lead-list {
   display: grid;
   gap: var(--sp-3);
-  max-width: 68ch;
+  max-width: 45.36em;
   margin: 0 0 var(--sp-6);
   padding: 0;
   list-style: none;
@@ -48,8 +48,10 @@
   margin-top: var(--sp-5);
 }
 
-.highlight-card:hover {
-  box-shadow: var(--shadow);
+@media (hover: hover) and (pointer: fine) {
+  .highlight-card:hover {
+    box-shadow: var(--shadow);
+  }
 }
 
 .highlight-card-media {
@@ -68,8 +70,10 @@
   transition: transform var(--dur) var(--ease);
 }
 
-.highlight-card:hover .highlight-card-media img {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .highlight-card:hover .highlight-card-media img {
+    transform: scale(1.03);
+  }
 }
 
 .highlight-card-body {
@@ -106,25 +110,10 @@
   font-weight: 600;
 }
 
-.highlight-card:hover .highlight-card-link {
-  color: var(--accent);
-}
-
-.js .highlight-card {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-.js .highlight-card.is-visible {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--dur-enter) var(--ease),
-    transform var(--dur-enter) var(--ease);
-}
-
-.js .highlight-card.is-visible:hover {
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+@media (hover: hover) and (pointer: fine) {
+  .highlight-card:hover .highlight-card-link {
+    color: var(--accent);
+  }
 }
 
 /* Long research titles (e.g. "interferometric") should break rather than
@@ -142,7 +131,7 @@
 }
 
 .research-prose {
-  max-width: 72ch;
+  max-width: 48.02em;
   color: var(--ink-body);
   font-size: var(--fs-500);
   line-height: 1.68;
@@ -206,7 +195,7 @@
 }
 
 .research-refs {
-  max-width: 74ch;
+  max-width: 49.36em;
   color: var(--muted);
   font-size: var(--fs-300);
   line-height: 1.6;
@@ -220,7 +209,7 @@
 
 /* Lead paragraph under a section heading */
 .research-standfirst {
-  max-width: 70ch;
+  max-width: 46.69em;
   margin-bottom: var(--sp-6);
   color: var(--ink-soft);
   font-size: clamp(var(--fs-600), 1.6vw, 1.14rem);
@@ -307,7 +296,7 @@
 
 .research-figure figcaption p {
   margin: 0;
-  max-width: 74ch;
+  max-width: 49.36em;
   color: var(--ink-body);
   font-size: var(--fs-400);
   line-height: 1.62;
@@ -335,8 +324,10 @@
   text-decoration: none;
 }
 
-.figure-fullres:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .figure-fullres:hover {
+    color: var(--accent);
+  }
 }
 
 .figure-source {
@@ -617,11 +608,13 @@ html:not(.js) .coh-scene img { position: static; }
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
 
-.share-bar-links a:hover,
-.share-bar-links button:hover {
-  border-color: var(--brand);
-  background: var(--brand);
-  color: var(--brand-ink);
+@media (hover: hover) and (pointer: fine) {
+  .share-bar-links a:hover,
+  .share-bar-links button:hover {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
 }
 
 .share-bar + .field-page-links {
@@ -636,4 +629,26 @@ html:not(.js) .share-bar-links button {
   .share-bar {
     display: none;
   }
+}
+
+/* Copy link: both labels share one grid cell, so the button is always wide
+   enough for the longer one and the confirmation crossfades in place. */
+.share-bar-links button[data-copy-link] {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.copy-idle,
+.copy-done {
+  grid-area: 1 / 1;
+  transition: opacity 150ms ease;
+}
+
+.copy-done,
+.is-copied .copy-idle {
+  opacity: 0;
+}
+
+.is-copied .copy-done {
+  opacity: 1;
 }

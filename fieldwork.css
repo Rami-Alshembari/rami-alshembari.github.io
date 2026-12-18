@@ -1,5 +1,6 @@
 .field-page {
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--paper);
 }
 
@@ -94,7 +95,7 @@
 }
 
 .field-lede {
-  max-width: 62ch;
+  max-width: 41.35em;
   margin-bottom: 0;
   color: var(--ink-soft);
   font-size: clamp(var(--fs-500), 2vw, 1.16rem);
@@ -135,7 +136,7 @@
 }
 
 .field-section-intro {
-  max-width: 68ch;
+  max-width: 45.36em;
   margin-bottom: var(--sp-6);
   color: var(--muted);
 }
@@ -161,8 +162,10 @@
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 
-.campaign-card:hover {
-  box-shadow: var(--shadow);
+@media (hover: hover) and (pointer: fine) {
+  .campaign-card:hover {
+    box-shadow: var(--shadow);
+  }
 }
 
 .campaign-card-image {
@@ -181,8 +184,10 @@
   transition: transform var(--dur) var(--ease);
 }
 
-.campaign-card:hover .campaign-card-image img {
-  /* P8: large enough to read as a deliberate zoom. */
+@media (hover: hover) and (pointer: fine) {
+  .campaign-card:hover .campaign-card-image img {
+    /* P8: large enough to read as a deliberate zoom. */
+  }
 }
 
 .campaign-card-body {
@@ -221,8 +226,10 @@
   transition: color var(--dur-fast) var(--ease);
 }
 
-.campaign-card:hover .campaign-card-link {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .campaign-card:hover .campaign-card-link {
+    color: var(--accent);
+  }
 }
 
 .expedition-overview {
@@ -308,7 +315,7 @@
 
 /* A5: 45px is where the h2 text and the section rule both begin. */
 .gallery-note {
-  max-width: 68ch;
+  max-width: 45.36em;
   margin: 0 0 var(--sp-6) 44px;
   color: var(--muted);
   font-size: var(--fs-300);
@@ -347,8 +354,10 @@
   transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
 }
 
-.gallery-grid a:hover img {
-  opacity: 0.94;
+@media (hover: hover) and (pointer: fine) {
+  .gallery-grid a:hover img {
+    opacity: 0.94;
+  }
 }
 
 /* A6: numbers align left, like every other index in the design. */
@@ -358,58 +367,6 @@
   color: var(--accent-dark);
   font-size: var(--fs-200);
   font-weight: 600;
-}
-
-/* Photographs settle in as they enter, each one on its own. */
-.js .gallery-grid figure {
-  opacity: 0;
-  transform: translateY(14px) scale(0.985);
-}
-
-.js .gallery-grid figure.is-visible {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--dur-enter) var(--ease),
-    transform var(--dur-enter) var(--ease);
-}
-
-.js .campaign-card {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-.js .campaign-card.is-visible {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--dur-enter) var(--ease),
-    transform var(--dur-enter) var(--ease);
-}
-
-/* The hover lift must still work once the card has arrived. */
-.js .campaign-card.is-visible:hover {
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-
-.js .field-masthead-inner > * {
-  animation: rise var(--dur-enter) var(--ease) backwards;
-}
-
-.js .field-masthead-inner > *:nth-child(1) { animation-delay: 60ms; }
-.js .field-masthead-inner > *:nth-child(2) { animation-delay: 130ms; }
-.js .field-masthead-inner > *:nth-child(3) { animation-delay: 200ms; }
-.js .field-masthead-inner > *:nth-child(4) { animation-delay: 270ms; }
-.js .field-masthead-inner > *:nth-child(5) { animation-delay: 340ms; }
-
-@media (prefers-reduced-motion: reduce) {
-  .js .gallery-grid figure,
-  .js .campaign-card,
-  .js .field-masthead-inner > * {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
 }
 
 .field-page-links {
@@ -601,7 +558,7 @@
 }
 
 .field-masthead h1 {
-  max-width: 22ch;
+  max-width: 15.07em;
   margin-bottom: var(--sp-5);
   color: var(--brand);
   font-size: clamp(2.1rem, 1.3rem + 3.4vw, 4.4rem);
@@ -628,9 +585,11 @@
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
-.campaign-card:hover,
-.highlight-card:hover {
-  border-color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+  .campaign-card:hover,
+  .highlight-card:hover {
+    border-color: var(--brand);
+  }
 }
 
 .campaign-date,
@@ -688,7 +647,7 @@
 }
 
 .field-film-text > p:not(.campaign-date) {
-  max-width: 52ch;
+  max-width: 34.68em;
   margin-bottom: var(--sp-5);
   color: var(--ink-body);
 }
@@ -710,5 +669,133 @@
 @media print {
   .field-film-player {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Field cover: the masthead takes the home page's cover. The title runs from
+   the paper onto a field photograph and turns white where it crosses it
+   (script.js clips the white copy to the photo).
+   ========================================================================== */
+.field-cover .field-masthead-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  align-items: stretch;
+  padding-block: clamp(var(--sp-5), 3vw, var(--sp-7)) clamp(var(--sp-8), 6vw, 64px);
+}
+
+.field-cover .field-breadcrumb {
+  grid-column: 1 / -1;
+}
+
+.field-cover-text {
+  position: relative;
+  z-index: 2;
+  padding: clamp(var(--sp-7), 5vw, 64px) var(--sp-6) 0 0;
+}
+
+.field-cover h1 {
+  position: relative;
+  width: max-content;
+  max-width: 215%;
+  font-size: clamp(2.1rem, 1.1rem + 3.1vw, 3.9rem);
+}
+
+.field-cover .title-light {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  clip-path: inset(100%);
+  pointer-events: none;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.28);
+}
+
+.field-cover .field-lede {
+  max-width: none;
+}
+
+.field-cover-media {
+  position: relative;
+  min-height: clamp(440px, 40vw, 580px);
+  overflow: hidden;
+  background: var(--panel-2);
+}
+
+.field-cover-media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(12, 12, 12, 0.32), rgba(12, 12, 12, 0) 48%);
+  content: "";
+  pointer-events: none;
+}
+
+.field-cover-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Phones and narrow tablets: photo first, the title straddles its lower edge
+   and the kicker sits on the photo, as on the home cover. */
+@media (max-width: 760px) {
+  .field-cover .field-masthead-inner {
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--sp-4);
+  }
+
+  .field-cover-media {
+    order: 1;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .field-cover-text {
+    order: 2;
+    --t: clamp(2rem, 8.6vw, 2.75rem);
+    margin-top: calc(var(--t) * -0.62);
+    padding: 0;
+  }
+
+  .field-cover .field-kicker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 4px var(--sp-2);
+    background: var(--paper);
+    font-size: var(--fs-100);
+    transform: translateY(-190%);
+  }
+
+  .field-cover .field-kicker::after {
+    display: none;
+  }
+
+  .field-cover h1 {
+    width: 100%;
+    max-width: none;
+    font-size: var(--t);
+  }
+}
+
+@media print {
+  .field-cover .field-masthead-inner {
+    display: block;
+  }
+
+  .field-cover-media,
+  .field-cover .title-light {
+    display: none !important;
+  }
+
+  .field-cover-text {
+    padding: 0;
+  }
+
+  .field-cover h1 {
+    width: auto;
   }
 }

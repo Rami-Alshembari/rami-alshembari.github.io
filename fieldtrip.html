@@ -8,7 +8,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Fieldwork highlights from Rami Alshembari's volcano research campaigns at Soufrière Hills Volcano and Sakurajima.">
   <meta name="author" content="Rami Alshembari">
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f2">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111110">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -37,9 +39,7 @@
     <div class="container topbar-inner">
       <a class="wordmark" href="/" aria-label="Rami Alshembari, home"><strong>Rami</strong> <span>Alshembari</span></a>
       <nav class="nav-links" id="site-menu" aria-label="Primary navigation">
-        <a href="/#profile">Profile</a>
-        <a href="/#experience">Experience</a>
-        <a href="/#education">Education</a>
+        <a href="/#profile">CV</a>
         <a href="/#publications">Publications</a>
         <a href="/research">Research</a>
         <a href="/fieldtrip" aria-current="page">Fieldwork</a>
@@ -55,11 +55,16 @@
     </div>
   </header>
 
-  <header class="field-masthead">
+  <header class="field-masthead field-cover">
     <div class="container field-masthead-inner">
-      <p class="field-kicker">Research portfolio · Field documentation</p>
-      <h1>Fieldwork highlights</h1>
-      <p class="field-lede">My fieldwork focuses on active volcanoes, combining on-site observations with high-precision geodetic measurements. These campaigns support GPS and deformation studies at Soufrière Hills Volcano in Montserrat and Sakurajima Volcano in Japan.</p>
+      <div class="field-cover-text">
+        <p class="field-kicker">Research portfolio · Field documentation</p>
+        <h1>Fieldwork highlights</h1>
+        <p class="field-lede">My fieldwork focuses on active volcanoes, combining on-site observations with high-precision geodetic measurements. These campaigns support GPS and deformation studies at Soufrière Hills Volcano in Montserrat and Sakurajima Volcano in Japan.</p>
+      </div>
+      <div class="field-cover-media">
+        <img srcset="thumbs/Sakurajima/IMG_7430.jpg 700w, Sakurajima/IMG_7430.jpg 1200w" sizes="(max-width: 760px) 92vw, 60vw" src="Sakurajima/IMG_7430.jpg" alt="An ash plume from Sakurajima drifting low across the landscape" width="1200" height="900" fetchpriority="high" decoding="async" style="object-position: 50% 30%">
+      </div>
     </div>
   </header>
 
@@ -67,7 +72,6 @@
   <main class="container field-main" id="main-content">
     <section class="field-section" aria-labelledby="campaigns-heading">
       <div class="section-heading">
-        <span class="section-number" aria-hidden="true">01</span>
         <h2 id="campaigns-heading">Campaign highlights</h2>
       </div>
       <div class="field-section-body">

@@ -33,7 +33,8 @@ if (sectionTargets.length) {
         top: section.getBoundingClientRect().top + window.scrollY,
       }))
       .sort((a, b) => a.top - b.top);
-    let current = positionedTargets[0].section;
+    // Nothing is current while the reader is still on the cover.
+    let current = null;
 
     positionedTargets.forEach(({ section, top }) => {
       if (top <= marker) {
@@ -46,7 +47,7 @@ if (sectionTargets.length) {
       current = positionedTargets[positionedTargets.length - 1].section;
     }
 
-    setCurrentLink(current.id);
+    setCurrentLink(current ? current.id : null);
   };
 
   let updateQueued = false;
@@ -88,69 +89,6 @@ if (sectionTargets.length) {
       { rootMargin: '0px' },
     ).observe(sentinel);
   }
-
-  // The polish pass dropped per-element scroll reveals: content is simply there.
-  document.querySelectorAll('[data-reveal], [data-reveal-group], .section-body, .timeline, .section-heading, .sidebar-heading, .gallery-grid figure, .campaign-card').forEach((el) => el.classList.add('is-visible'));
-  return;
-
-  // eslint-disable-next-line no-unreachable
-  const targets = [
-    ...document.querySelectorAll(
-      '[data-reveal], [data-reveal-group], .section-body, .timeline, .section-heading, .sidebar-heading, .gallery-grid figure, .campaign-card',
-    ),
-  ];
-  if (!targets.length) return;
-
-  if (!('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-
-  const reveal = (el) => {
-    el.classList.add('is-visible');
-    observer.unobserve(el);
-  };
-
-  // threshold 0 with no negative rootMargin: an element reveals the instant any
-  // part of it touches the viewport. A shrunken root would leave a band at the
-  // bottom of the screen where an element is on screen but not yet triggered.
-  const observer = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.isIntersecting && reveal(e.target)),
-    { rootMargin: '0px', threshold: 0 },
-  );
-
-  targets.forEach((el) => observer.observe(el));
-
-  // Anything already on screen at load reveals without waiting for a scroll
-  // that may never come.
-  const revealVisible = () => {
-    targets.forEach((el) => {
-      if (el.classList.contains('is-visible')) return;
-      const box = el.getBoundingClientRect();
-      if (box.top < window.innerHeight && box.bottom > 0) reveal(el);
-    });
-  };
-  requestAnimationFrame(revealVisible);
-  window.addEventListener('load', revealVisible);
-
-  // Belt and braces. If the observer is ever stalled or unsupported in some
-  // way we did not anticipate, scrolling still reveals whatever it reaches, so
-  // no content can end up permanently invisible.
-  let queued = false;
-  const onScroll = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(() => {
-      revealVisible();
-      queued = false;
-      if (!targets.some((el) => !el.classList.contains('is-visible'))) {
-        window.removeEventListener('scroll', onScroll);
-        window.removeEventListener('resize', onScroll);
-      }
-    });
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
 })();
 
 /* ---------------------------------------------------------------------------
@@ -202,24 +140,67 @@ if (sectionTargets.length) {
   let leaveTimer = null;
   let held = false;
 
+  const pauseBtn = hero.querySelector('[data-hero-pause]');
+  const pauseText = pauseBtn?.querySelector('.hero-pause-text');
+  const indexBtns = [...hero.querySelectorAll('[data-hero-go]')];
+  const status = hero.querySelector('[data-hero-status]');
+  let stopped = false; // true once the reader takes control
+
+  const stopAutoplay = () => {
+    stopped = true;
+    hero.classList.add('is-stopped');
+    window.clearTimeout(timer);
+    pauseBtn?.setAttribute('aria-pressed', 'true');
+    if (pauseText) pauseText.textContent = 'Play';
+  };
+
+  const announce = () => {
+    if (status) status.textContent = `Slide ${index + 1} of ${slides.length}: ${slides[index].dataset.label || ''}`;
+  };
+
   const syncTag = () => {
+    indexBtns.forEach((b, i) => (i === index ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
     const next = (index + 1) % slides.length;
     if (tagLabel) tagLabel.textContent = slides[next].dataset.label || '';
     if (tagNum) tagNum.textContent = two(next);
   };
 
+  // The tag's fill line is the timer: when its animation ends, the next slide
+  // comes in, and pausing the animation pauses the carousel.
+  const fill = hero.querySelector('.hero-tag-fill');
+  const restart = () => {
+    window.clearTimeout(timer);
+    if (still.matches || stopped) return;
+    if (fill && window.getComputedStyle(fill).display !== 'none') {
+      fill.classList.remove('is-running');
+      void fill.offsetWidth;
+      fill.classList.add('is-running');
+    } else {
+      timer = window.setTimeout(() => go(index + 1), INTERVAL);
+    }
+  };
   const schedule = () => {
+    hero.classList.toggle('is-held', held || document.hidden);
+    if (fill) return;
     window.clearTimeout(timer);
     if (held || still.matches || document.hidden) return;
     timer = window.setTimeout(() => go(index + 1), INTERVAL);
   };
+  fill?.addEventListener('animationend', () => go(index + 1));
 
   function go(target) {
     const next = (target + slides.length) % slides.length;
     if (next === index) return;
 
     const leaving = slides[index];
-    slides.forEach((s) => s.classList.remove('is-leaving'));
+    // Freeze a reveal that is still running, so an interrupted slide holds
+    // where it was instead of snapping to fully visible.
+    const media = leaving.querySelector('.slide-media');
+    if (media) media.style.clipPath = getComputedStyle(media).clipPath;
+    slides.forEach((s) => {
+      s.classList.remove('is-leaving');
+      if (s !== leaving) s.querySelector('.slide-media')?.style.removeProperty('clip-path');
+    });
     leaving.classList.remove('is-active');
     leaving.classList.add('is-leaving');
     leaving.setAttribute('aria-hidden', 'true');
@@ -229,24 +210,92 @@ if (sectionTargets.length) {
     index = next;
     syncTag();
 
+    restart();
     window.clearTimeout(leaveTimer);
-    leaveTimer = window.setTimeout(() => leaving.classList.remove('is-leaving'), 1000);
+    leaveTimer = window.setTimeout(() => {
+      leaving.classList.remove('is-leaving');
+      leaving.querySelector('.slide-media')?.style.removeProperty('clip-path');
+    }, 500);
     schedule();
   }
 
   slides.forEach((s, i) => i !== index && s.setAttribute('aria-hidden', 'true'));
+
+  // Where the title crosses the picture it is drawn again in white, clipped to
+  // the picture, so the name stays readable over sky and sea.
+  const lightTitles = slides.map((s) => {
+    const title = s.querySelector('.slide-title');
+    const media = s.querySelector('.slide-media');
+    const text = title?.querySelector('span');
+    if (!title || !media || !text) return null;
+    const light = document.createElement('span');
+    light.className = 'slide-title-light';
+    light.setAttribute('aria-hidden', 'true');
+    light.textContent = text.textContent;
+    title.append(light);
+    return { title, media, light };
+  }).filter(Boolean);
+  const clipTitles = () => {
+    lightTitles.forEach(({ media, light }) => {
+      const m = media.getBoundingClientRect();
+      const box = light.offsetParent?.getBoundingClientRect();
+      if (!box) return;
+      const top = box.top + light.offsetTop;
+      const left = box.left + light.offsetLeft;
+      const right = left + light.offsetWidth;
+      const bottom = top + light.offsetHeight;
+      const inset = [
+        Math.max(0, m.top - top), Math.max(0, right - m.right),
+        Math.max(0, bottom - m.bottom), Math.max(0, m.left - left),
+      ];
+      const none = m.left >= right || m.right <= left || m.top >= bottom || m.bottom <= top;
+      light.style.clipPath = none ? 'inset(100%)' : `inset(${inset.map((v) => `${v}px`).join(' ')})`;
+    });
+  };
+  clipTitles();
+  if ('ResizeObserver' in window) new ResizeObserver(clipTitles).observe(hero);
+  document.fonts?.ready.then(clipTitles);
   // Later slides load lazily; fetch them once the first has had its moment.
   window.addEventListener('load', () => {
     slides.forEach((s) => s.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; }));
   });
 
-  hero.querySelector('[data-hero-next]')?.addEventListener('click', () => go(index + 1));
-  hero.querySelector('[data-hero-prev]')?.addEventListener('click', () => go(index - 1));
-  hero.querySelector('[data-hero-tag]')?.addEventListener('click', () => go(index + 1));
+  // Pointer navigation animates; keyboard navigation does not.
+  const animated = () => hero.classList.remove('is-instant');
+  // Any choice the reader makes stops the cover from moving on by itself.
+  const userGo = (target) => { stopAutoplay(); go(target); announce(); };
+  hero.querySelector('[data-hero-next]')?.addEventListener('click', (e) => { if (e.detail) animated(); userGo(index + 1); });
+  hero.querySelector('[data-hero-prev]')?.addEventListener('click', (e) => { if (e.detail) animated(); userGo(index - 1); });
+  hero.querySelector('[data-hero-tag]')?.addEventListener('click', (e) => { if (e.detail) animated(); userGo(index + 1); });
+  indexBtns.forEach((b) => b.addEventListener('click', (e) => {
+    if (e.detail) animated(); else hero.classList.add('is-instant');
+    userGo(Number(b.dataset.heroGo));
+  }));
+  pauseBtn?.addEventListener('click', () => {
+    if (stopped) {
+      stopped = false;
+      hero.classList.remove('is-stopped');
+      pauseBtn.setAttribute('aria-pressed', 'false');
+      if (pauseText) pauseText.textContent = 'Pause';
+      restart();
+    } else {
+      stopAutoplay();
+      const fillEl = hero.querySelector('.hero-tag-fill');
+      fillEl?.classList.remove('is-running');
+    }
+  });
+  hero.addEventListener('pointerdown', animated);
 
+  // Arrow keys work anywhere in the cover, the buttons included. If focus sat
+  // in the slide that leaves, it moves to the new slide's link so it is not lost.
   hero.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') go(index + 1);
-    if (e.key === 'ArrowLeft') go(index - 1);
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    hero.classList.add('is-instant');
+    const hadFocus = slides[index].contains(document.activeElement);
+    userGo(index + (e.key === 'ArrowRight' ? 1 : -1));
+    if (hadFocus) slides[index].querySelector('.slide-cta')?.focus({ preventScroll: true });
   });
 
   const hold = (state) => () => { held = state; schedule(); };
@@ -258,16 +307,20 @@ if (sectionTargets.length) {
 
   // Swipe on touch screens.
   let startX = null;
-  hero.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  let startY = null;
+  hero.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
   hero.addEventListener('touchend', (e) => {
     if (startX === null) return;
     const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
     startX = null;
-    if (Math.abs(dx) > 48) go(index + (dx < 0 ? 1 : -1));
+    // A swipe is mostly sideways; a scroll with some drift is not.
+    if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) userGo(index + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
   syncTag();
   schedule();
+  restart();
 })();
 
 /* ---------------------------------------------------------------------------
@@ -277,7 +330,17 @@ if (sectionTargets.length) {
    screen, and lets a click on the frame pause or resume it.
    --------------------------------------------------------------------------- */
 (() => {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   document.querySelectorAll('video[data-loop-video]').forEach((video) => {
+    // Readers who asked for less motion get the poster and a play button.
+    if (still.matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
+      video.controls = true;
+      return;
+    }
+
     let stopped = false; // true once the reader has clicked to pause
     const play = () => { const p = video.play(); if (p) p.catch(() => { video.controls = true; }); };
 
@@ -313,14 +376,33 @@ if (sectionTargets.length) {
   const current = () => root.getAttribute('data-theme') || (system.matches ? 'dark' : 'light');
   const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(current() === 'dark')));
 
-  buttons.forEach((button) => button.addEventListener('click', () => {
-    const next = current() === 'dark' ? 'light' : 'dark';
+  // The phone's status bar follows the chosen theme, not only the device's.
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  const COLORS = { light: '#f7f6f2', dark: '#111110' };
+  const paintBar = () => {
+    const pinned = root.getAttribute('data-theme');
+    metas.forEach((m) => {
+      const scheme = (m.getAttribute('media') || '').includes('dark') ? 'dark' : 'light';
+      m.setAttribute('content', COLORS[pinned || scheme]);
+    });
+  };
+
+  const apply = (next) => {
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) { /* private mode: lasts for this page only */ }
     sync();
+    paintBar();
+  };
+
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    // A short crossfade where the browser supports it; an instant swap otherwise.
+    if (document.startViewTransition) document.startViewTransition(() => apply(next));
+    else apply(next);
   }));
 
   sync();
+  paintBar();
 })();
 
 /* ---------------------------------------------------------------------------
@@ -328,17 +410,63 @@ if (sectionTargets.length) {
    --------------------------------------------------------------------------- */
 (() => {
   document.querySelectorAll('[data-copy-link]').forEach((button) => {
-    const label = button.textContent;
+    const done = button.querySelector('.copy-done');
+    let reset = null;
     button.addEventListener('click', async () => {
       const url = button.getAttribute('data-copy-link') || window.location.href;
       try {
         await navigator.clipboard.writeText(url);
-        button.textContent = 'Link copied';
       } catch (e) {
         window.prompt('Copy this link:', url);
         return;
       }
-      window.setTimeout(() => { button.textContent = label; }, 2000);
+      button.classList.add('is-copied');
+      done?.setAttribute('aria-live', 'polite');
+      done?.removeAttribute('aria-hidden');
+      window.clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        button.classList.remove('is-copied');
+        done?.setAttribute('aria-hidden', 'true');
+      }, 2000);
     });
   });
+})();
+
+/* ---------------------------------------------------------------------------
+   Field covers
+   As on the home cover, the masthead title is drawn again in white and clipped
+   to the photograph, so it stays readable where it crosses the picture.
+   Positions come from layout offsets, so entrance transforms do not skew them.
+   --------------------------------------------------------------------------- */
+(() => {
+  const cover = document.querySelector('.field-cover');
+  const title = cover?.querySelector('h1');
+  const media = cover?.querySelector('.field-cover-media');
+  if (!title || !media) return;
+
+  const light = document.createElement('span');
+  light.className = 'title-light';
+  light.setAttribute('aria-hidden', 'true');
+  light.textContent = title.textContent;
+  title.append(light);
+
+  const at = (el) => {
+    let x = 0;
+    let y = 0;
+    for (let n = el; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+  };
+  const clip = () => {
+    const t = at(light);
+    const m = at(media);
+    const top = Math.max(0, m.y - t.y);
+    const right = Math.max(0, t.x + t.w - (m.x + m.w));
+    const bottom = Math.max(0, t.y + t.h - (m.y + m.h));
+    const left = Math.max(0, m.x - t.x);
+    const none = left >= t.w || right >= t.w || top >= t.h || bottom >= t.h;
+    light.style.clipPath = none ? 'inset(100%)' : `inset(${top}px ${right}px ${bottom}px ${left}px)`;
+  };
+  clip();
+  if ('ResizeObserver' in window) new ResizeObserver(clip).observe(cover);
+  document.fonts?.ready.then(clip);
 })();

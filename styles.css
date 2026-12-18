@@ -1,3 +1,26 @@
+/* A stand-in sized to Montserrat's metrics, so the page barely moves when
+   the web font arrives. Values computed from Montserrat Medium against Arial. */
+@font-face {
+  font-family: "Montserrat Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 116.31%;
+  ascent-override: 83.23%;
+  descent-override: 21.58%;
+  line-gap-override: 0%;
+}
+
+/* The heavy capitals in page titles are much wider than body text, so they
+   get their own stand-in, matched to Montserrat ExtraBold against Arial Bold. */
+@font-face {
+  font-family: "Montserrat Display Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Liberation Sans Bold");
+  font-weight: 100 900;
+  size-adjust: 106.93%;
+  ascent-override: 90.53%;
+  descent-override: 23.47%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light dark;
 
@@ -65,12 +88,10 @@
   /* Motion */
   --dur: 160ms;
   --dur-fast: 120ms;
-  --dur-enter: 560ms;
-  --dur-draw: 900ms;
+  --dur-enter: 300ms;
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
-  /* A gentle overshoot, for things that arrive rather than fade. */
-  --ease-out-back: cubic-bezier(0.34, 1.4, 0.64, 1);
-  --stagger: 70ms;
+  /* Press feedback and page entrance. */
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 
   --container: 1080px;
   --shadow: 0 18px 44px rgba(20, 20, 20, 0.10);
@@ -167,11 +188,31 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Montserrat", "Avenir Next", Calibri, Helvetica, Arial, sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", sans-serif;
   font-size: 16px;
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+.hero-controls,
+.share-bar-links a {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 img {
@@ -186,8 +227,10 @@ a {
   transition: color var(--dur-fast) var(--ease);
 }
 
-a:hover {
-  color: var(--accent-dark);
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: var(--accent-dark);
+  }
 }
 
 button,
@@ -312,7 +355,7 @@ ol {
 }
 
 .professional-title {
-  max-width: 62ch;
+  max-width: 41.35em;
   margin-bottom: var(--sp-5);
   color: var(--ink-soft);
   font-size: clamp(var(--fs-500), 2vw, 1.22rem);
@@ -381,8 +424,10 @@ ol {
   font-weight: 600;
 }
 
-.contact-list a:hover strong {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .contact-list a:hover strong {
+    color: var(--accent);
+  }
 }
 
 /* Quiet anchor navigation; it remains secondary to the CV. */
@@ -432,8 +477,10 @@ ol {
   transition: background-color var(--dur-fast) var(--ease);
 }
 
-.nav-mark:hover::before {
-  background: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .nav-mark:hover::before {
+    background: var(--accent);
+  }
 }
 
 .nav-links {
@@ -467,19 +514,30 @@ ol {
   transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
 
-.nav-links a:hover,
 .nav-links a[aria-current="true"],
 .nav-links a[aria-current="page"],
 .nav-links a[aria-current="location"] {
   color: var(--accent-dark);
 }
 
-.nav-links a:hover::after,
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover {
+    color: var(--accent-dark);
+  }
+}
+
 .nav-links a[aria-current="true"]::after,
 .nav-links a[aria-current="page"]::after,
 .nav-links a[aria-current="location"]::after {
   opacity: 1;
   transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
 }
 
 .resume-layout {
@@ -549,8 +607,10 @@ ol {
   transition: color var(--dur-fast) var(--ease);
 }
 
-.section-action:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .section-action:hover {
+    color: var(--accent);
+  }
 }
 
 .section-body {
@@ -565,7 +625,7 @@ ol {
 
 .profile-copy p {
   margin-bottom: var(--sp-3);
-  max-width: 68ch;
+  max-width: 45.36em;
 }
 
 .profile-copy p:last-child {
@@ -709,8 +769,10 @@ ol {
   font-weight: 500;
 }
 
-.publication-list a:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .publication-list a:hover {
+    color: var(--accent);
+  }
 }
 
 /* Secondary CV column */
@@ -822,8 +884,10 @@ ol {
     var(--surface);
 }
 
-.field-links > a:not(.all-fieldwork):hover {
-  box-shadow: var(--shadow);
+@media (hover: hover) and (pointer: fine) {
+  .field-links > a:not(.all-fieldwork):hover {
+    box-shadow: var(--shadow);
+  }
 }
 
 .field-links span {
@@ -943,9 +1007,11 @@ ol {
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
-.profile-link-grid a:hover {
-  background: var(--panel-2);
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .profile-link-grid a:hover {
+    background: var(--panel-2);
+    color: var(--accent);
+  }
 }
 
 .profile-link-grid span {
@@ -977,7 +1043,7 @@ ol {
 }
 
 .footer-title {
-  max-width: 58ch;
+  max-width: 38.69em;
   margin-bottom: var(--sp-1);
   font-size: clamp(var(--fs-500), 2vw, 1.15rem);
   font-weight: 600;
@@ -1015,8 +1081,10 @@ ol {
   text-decoration: none;
 }
 
-.footer-meta a:hover {
-  color: var(--accent-dark);
+@media (hover: hover) and (pointer: fine) {
+  .footer-meta a:hover {
+    color: var(--accent-dark);
+  }
 }
 
 @media (max-width: 920px) {
@@ -1208,143 +1276,9 @@ ol {
    nothing below can hide content that JavaScript then fails to reveal.
    ========================================================================== */
 
-/* --- masthead: one orchestrated arrival on load ------------------------- */
-.js .identity > *,
-.js .contact-panel {
-  animation: rise var(--dur-enter) var(--ease) backwards;
-}
-
-.js .identity .eyebrow            { animation-delay: 60ms; }
-.js .identity h1                  { animation-delay: 130ms; }
-.js .identity .professional-title { animation-delay: 210ms; }
-.js .identity .discipline-list    { animation-delay: 290ms; }
-.js .contact-panel                { animation-delay: 360ms; }
-
-/* The masthead texture settles in behind everything else. */
-.js .masthead-pattern {
-  animation: fade-to-pattern 1400ms var(--ease) backwards;
-}
-
 @keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: none; }
-}
-
-/* No `to` on purpose: the end value is whatever the theme set (0.26 light,
-   0.5 dark), so neither theme snaps when the animation finishes. */
-@keyframes fade-to-pattern {
-  from { opacity: 0; }
-}
-
-/* --- scroll reveals ----------------------------------------------------- */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--dur-enter) var(--ease),
-    transform var(--dur-enter) var(--ease);
-}
-
-/* Children stagger inside a revealed group. */
-.js [data-reveal-group] > * {
-  opacity: 0;
-  transform: translateY(14px);
-}
-
-.js [data-reveal-group].is-visible > * {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--dur-enter) var(--ease),
-    transform var(--dur-enter) var(--ease);
-}
-
-.js [data-reveal-group].is-visible > *:nth-child(1) { transition-delay: calc(var(--stagger) * 0); }
-.js [data-reveal-group].is-visible > *:nth-child(2) { transition-delay: calc(var(--stagger) * 1); }
-.js [data-reveal-group].is-visible > *:nth-child(3) { transition-delay: calc(var(--stagger) * 2); }
-.js [data-reveal-group].is-visible > *:nth-child(4) { transition-delay: calc(var(--stagger) * 3); }
-.js [data-reveal-group].is-visible > *:nth-child(5) { transition-delay: calc(var(--stagger) * 4); }
-.js [data-reveal-group].is-visible > *:nth-child(n + 6) { transition-delay: calc(var(--stagger) * 5); }
-
-/* --- the rule draws downward, like a trace being recorded --------------- */
-.js .section-body,
-.js .field-section-body {
-  position: relative;
-  border-left-color: transparent;
-}
-
-.js .section-body::before,
-.js .field-section-body::before {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -1px;
-  width: 1px;
-  background: var(--line);
-  content: "";
-  transform: scaleY(0);
-  transform-origin: top;
-}
-
-.js .section-body.is-visible::before,
-.js .field-section-body.is-visible::before {
-  transform: scaleY(1);
-  transition: transform var(--dur-draw) var(--ease);
-}
-
-/* --- timeline dots arrive after the rule reaches them ------------------- */
-.js .timeline-item::before {
-  /* translateX(-50%) is what centres the dot on the rule — it must survive
-     the scale, so both transforms stay on one declaration. */
-  transform: translateX(-50%) scale(0);
-}
-
-.js .timeline.is-visible .timeline-item::before {
-  transform: translateX(-50%) scale(1);
-  transition: transform 380ms var(--ease-out-back);
-}
-
-.js .timeline.is-visible .timeline-item:nth-child(1)::before { transition-delay: 220ms; }
-.js .timeline.is-visible .timeline-item:nth-child(2)::before { transition-delay: 330ms; }
-.js .timeline.is-visible .timeline-item:nth-child(3)::before { transition-delay: 440ms; }
-.js .timeline.is-visible .timeline-item:nth-child(4)::before { transition-delay: 550ms; }
-.js .timeline.is-visible .timeline-item:nth-child(n + 5)::before { transition-delay: 660ms; }
-
-/* --- headings arrive as a unit ------------------------------------------
-   The badge is never animated on its own. Gating it separately from its
-   heading text meant a half-scrolled heading rendered with no number beside
-   it, which reads as a missing asset rather than as motion. --------------- */
-.js .section-heading,
-.js .sidebar-heading {
-  opacity: 0;
-  transform: translateY(10px);
-}
-
-.js .section-heading.is-visible,
-.js .sidebar-heading.is-visible {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity var(--dur-enter) var(--ease),
-    transform var(--dur-enter) var(--ease);
-}
-
-/* The badge's overshoot happens inside an already-fading parent, so text and
-   number can never be out of step. */
-.js .section-heading .section-number,
-.js .sidebar-heading > span {
-  transform: scale(0.86);
-}
-
-.js .section-heading.is-visible .section-number,
-.js .sidebar-heading.is-visible > span {
-  transform: none;
-  transition: transform 420ms var(--ease-out-back) 90ms;
 }
 
 /* --- the sticky nav gains elevation once it is holding content ---------- */
@@ -1372,51 +1306,14 @@ ol {
     scroll-behavior: auto;
   }
 
-  /* Reveals resolve to their finished state rather than animating to it. */
-  .js [data-reveal],
-  .js [data-reveal-group] > *,
-  .js .identity > *,
-  .js .contact-panel {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
-
-  .js .masthead-pattern {
-    opacity: 0.26;
-    animation: none !important;
-  }
-
-  .js .section-body,
-  .js .field-section-body {
-    border-left-color: var(--line);
-  }
-
-  .js .section-body::before,
-  .js .field-section-body::before {
-    transform: scaleY(1);
-  }
-
-  .js .timeline-item::before,
-  .js .timeline.is-visible .timeline-item::before {
-    transform: translateX(-50%) scale(1) !important;
-  }
-
-  .js .section-heading,
-  .js .sidebar-heading,
-  .js .section-heading .section-number,
-  .js .sidebar-heading > span {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
+  /* Gentler, not none: fades and colour changes stay, movement goes. */
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 150ms !important;
     transition-delay: 0ms !important;
   }
 }
@@ -1459,8 +1356,10 @@ body {
   white-space: nowrap;
 }
 
-.wordmark:hover {
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .wordmark:hover {
+    color: var(--ink);
+  }
 }
 
 .wordmark span {
@@ -1486,9 +1385,14 @@ body {
   background: var(--brand);
 }
 
-.topbar .nav-links a:hover,
 .topbar .nav-links a[aria-current] {
   color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .topbar .nav-links a:hover {
+    color: var(--accent);
+  }
 }
 
 .topbar-tools {
@@ -1506,8 +1410,10 @@ body {
   color: var(--ink);
 }
 
-.topbar-tools a:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .topbar-tools a:hover {
+    color: var(--accent);
+  }
 }
 
 .theme-toggle {
@@ -1522,8 +1428,10 @@ body {
   cursor: pointer;
 }
 
-.theme-toggle:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover {
+    color: var(--accent);
+  }
 }
 
 html:not(.js) .theme-toggle {
@@ -1621,6 +1529,7 @@ html:not(.js) .theme-toggle {
 
 .hero-stage {
   display: grid;
+  touch-action: pan-y;
   container-type: inline-size;
 }
 
@@ -1655,11 +1564,11 @@ html:not(.js) .theme-toggle {
 
 .slide.is-active .slide-media {
   clip-path: inset(0);
-  transition: clip-path 950ms var(--ease);
+  transition: clip-path 500ms var(--ease);
 }
 
 .slide.is-leaving .slide-media {
-  clip-path: inset(0);
+  transition: none;
 }
 
 .slide-media img {
@@ -1669,12 +1578,12 @@ html:not(.js) .theme-toggle {
 }
 
 .slide-media img {
-  transform: scale(1.14);
+  transform: scale(1.04);
 }
 
 .slide.is-active .slide-media img {
   transform: none;
-  transition: transform 1600ms var(--ease);
+  transition: transform 700ms var(--ease);
 }
 
 .slide-credit {
@@ -1753,11 +1662,11 @@ html:not(.js) .theme-toggle {
 
 .slide.is-active .slide-title > span {
   transform: none;
-  transition: transform 850ms var(--ease) 260ms;
+  transition: transform 400ms var(--ease) 80ms;
 }
 
 .slide-lede {
-  max-width: 30ch;
+  max-width: 20.01em;
   margin-bottom: var(--sp-5);
   color: var(--muted);
   font-size: var(--fs-200);
@@ -1795,8 +1704,10 @@ html:not(.js) .theme-toggle {
   text-decoration: none;
 }
 
-.slide-facts a:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .slide-facts a:hover {
+    color: var(--accent);
+  }
 }
 
 .slide-cta {
@@ -1814,8 +1725,10 @@ html:not(.js) .theme-toggle {
   transition: transform var(--dur) var(--ease);
 }
 
-.slide-cta:hover span {
-  transform: translateX(4px);
+@media (hover: hover) and (pointer: fine) {
+  .slide-cta:hover span {
+    transform: translateX(4px);
+  }
 }
 
 /* Text arrives after the picture; it leaves faster than it came. */
@@ -1829,13 +1742,22 @@ html:not(.js) .theme-toggle {
 .slide.is-active .slide-num {
   opacity: 1;
   transform: none;
-  transition: opacity 700ms var(--ease) 520ms, transform 700ms var(--ease) 520ms;
+  transition: opacity 300ms var(--ease) 200ms, transform 300ms var(--ease) 200ms;
 }
 
-.slide.is-active .slide-text > .slide-kicker { transition-delay: 200ms; }
-.slide.is-active .slide-text > .slide-lede   { transition-delay: 460ms; }
-.slide.is-active .slide-text > .slide-facts  { transition-delay: 560ms; }
-.slide.is-active .slide-text > .slide-cta    { transition-delay: 660ms; }
+.slide.is-active .slide-text > .slide-kicker { transition-delay: 120ms; }
+.slide.is-active .slide-text > .slide-lede   { transition-delay: 160ms; }
+.slide.is-active .slide-text > .slide-facts  { transition-delay: 200ms; }
+.slide.is-active .slide-text > .slide-cta    { transition-delay: 240ms; }
+
+/* Keyboard navigation changes slides without animating them. */
+.hero.is-instant .slide-media,
+.hero.is-instant .slide-media img,
+.hero.is-instant .slide-title > span,
+.hero.is-instant .slide-text > *,
+.hero.is-instant .slide-num {
+  transition: none !important;
+}
 
 .hero-controls {
   position: absolute;
@@ -1866,30 +1788,30 @@ html:not(.js) .hero-controls {
   border: 0;
   border-radius: 50%;
   background: var(--brand);
-  box-shadow: 0 0 0 0 rgba(220, 20, 60, 0.3);
   color: #fff;
   cursor: pointer;
   font: inherit;
   font-size: 1rem;
   line-height: 1;
-  transition: box-shadow 260ms var(--ease), transform 260ms var(--ease);
+  transition: background-color 150ms var(--ease), transform 160ms var(--ease-out-strong);
 }
 
 .hero-arrow-next {
   background: var(--sage);
-  box-shadow: 0 0 0 0 rgba(127, 168, 136, 0.35);
 }
 
-.hero-arrow:hover {
-  box-shadow: 0 0 0 7px rgba(220, 20, 60, 0.18);
-}
+@media (hover: hover) and (pointer: fine) {
+  .hero-arrow:hover {
+    background-color: color-mix(in srgb, var(--brand), #000 12%);
+  }
 
-.hero-arrow-next:hover {
-  box-shadow: 0 0 0 7px rgba(127, 168, 136, 0.28);
+  .hero-arrow-next:hover {
+    background-color: color-mix(in srgb, var(--sage), #000 12%);
+  }
 }
 
 .hero-arrow:active {
-  transform: scale(0.94);
+  transform: scale(0.97);
 }
 
 .hero-tag {
@@ -1910,12 +1832,13 @@ html:not(.js) .hero-controls {
   font-size: var(--fs-200);
   font-weight: 800;
   pointer-events: auto;
-  transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
+  transition: background-color 150ms var(--ease);
 }
 
-.hero-tag:hover {
-  box-shadow: 0 14px 30px rgba(220, 20, 60, 0.3);
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+  .hero-tag:hover {
+    background-color: color-mix(in srgb, var(--brand), #000 12%);
+  }
 }
 
 .hero-tag-dots {
@@ -1947,6 +1870,7 @@ html:not(.js) .hero-controls {
     inset: auto;
     aspect-ratio: 4 / 3;
     max-height: 62vh;
+    max-height: 62svh;
   }
 
   .slide-credit {
@@ -1986,7 +1910,7 @@ html:not(.js) .hero-controls {
   }
 
   .slide-lede {
-    max-width: 46ch;
+    max-width: 30.68em;
     font-size: var(--fs-300);
   }
 
@@ -2082,8 +2006,10 @@ html:not(.js) .hero-controls {
   text-decoration-color: var(--accent);
 }
 
-.publication-list a:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .publication-list a:hover {
+    color: var(--accent);
+  }
 }
 
 .publication-year,
@@ -2111,8 +2037,10 @@ html:not(.js) .hero-controls {
   transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 
-.field-links > a:not(.all-fieldwork):hover {
-  border-color: var(--brand);
+@media (hover: hover) and (pointer: fine) {
+  .field-links > a:not(.all-fieldwork):hover {
+    border-color: var(--brand);
+  }
 }
 
 .field-links strong {
@@ -2129,13 +2057,17 @@ html:not(.js) .hero-controls {
   font-weight: 600;
 }
 
-.profile-link-grid a:hover {
-  background: var(--brand);
-  color: var(--brand-ink);
+@media (hover: hover) and (pointer: fine) {
+  .profile-link-grid a:hover {
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
 }
 
-.profile-link-grid a:hover span {
-  color: inherit;
+@media (hover: hover) and (pointer: fine) {
+  .profile-link-grid a:hover span {
+    color: inherit;
+  }
 }
 
 /* --- footer: the crimson block ----------------------------------------- */
@@ -2157,10 +2089,12 @@ html:not(.js) .hero-controls {
   color: var(--brand-ink);
 }
 
-.site-footer .footer-email:hover,
-.site-footer .footer-meta a:hover {
-  color: var(--brand-ink);
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .site-footer .footer-email:hover,
+  .site-footer .footer-meta a:hover {
+    color: var(--brand-ink);
+    text-decoration: underline;
+  }
 }
 
 .site-footer :focus-visible {
@@ -2172,11 +2106,21 @@ html:not(.js) .hero-controls {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide .slide-media {
-    transition: none !important;
+  /* Slides crossfade instead of the clip reveal. */
+  .slide .slide-media,
+  .slide.is-active .slide-media {
+    clip-path: inset(0);
+    opacity: 0;
   }
 
-  .slide .slide-media img {
+  .slide.is-active .slide-media,
+  .slide.is-leaving .slide-media {
+    opacity: 1;
+  }
+
+  .slide .slide-media img,
+  .slide .slide-title > span,
+  .slide .slide-text > :not(.slide-kicker) {
     transform: none !important;
   }
 }
@@ -2207,10 +2151,15 @@ html .dash-list li::before {
   color: var(--muted-soft);
 }
 
-html .field-breadcrumb a,
-html .slide-facts a:hover,
-html .topbar .nav-links a:hover {
+html .field-breadcrumb a {
   color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html .slide-facts a:hover,
+  html .topbar .nav-links a:hover {
+    color: var(--ink);
+  }
 }
 
 html .field-breadcrumb a {
@@ -2230,19 +2179,23 @@ html .availability {
   color: var(--ink-body);
 }
 
-html .profile-link-grid a:hover,
-html .share-bar-links a:hover,
-html .share-bar-links button:hover {
-  border-color: var(--ink);
-  background: var(--panel);
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  html .profile-link-grid a:hover,
+  html .share-bar-links a:hover,
+  html .share-bar-links button:hover {
+    border-color: var(--ink);
+    background: var(--panel);
+    color: var(--ink);
+  }
 }
 
-html .campaign-card:hover,
-html .highlight-card:hover,
-html .field-links > a:not(.all-fieldwork):hover {
-  border-color: var(--ink);
-  box-shadow: none;
+@media (hover: hover) and (pointer: fine) {
+  html .campaign-card:hover,
+  html .highlight-card:hover,
+  html .field-links > a:not(.all-fieldwork):hover {
+    border-color: var(--ink);
+    box-shadow: none;
+  }
 }
 
 html .site-footer {
@@ -2338,11 +2291,13 @@ html .section-action {
   color: var(--ink);
 }
 
-html .campaign-card:hover .campaign-card-link,
-html .highlight-card:hover .highlight-card-link,
-html .field-page-links a:hover,
-html .section-action:hover {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  html .campaign-card:hover .campaign-card-link,
+  html .highlight-card:hover .highlight-card-link,
+  html .field-page-links a:hover,
+  html .section-action:hover {
+    color: var(--accent);
+  }
 }
 
 html .campaign-card h3,
@@ -2464,13 +2419,17 @@ html .highlight-index-go {
   transition: color var(--dur-fast) var(--ease), transform var(--dur) var(--ease);
 }
 
-html .highlight-index a:hover .highlight-index-title,
-html .highlight-index a:hover .highlight-index-go {
-  color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  html .highlight-index a:hover .highlight-index-title,
+  html .highlight-index a:hover .highlight-index-go {
+    color: var(--accent);
+  }
 }
 
-html .highlight-index a:hover .highlight-index-go {
-  transform: translateX(4px);
+@media (hover: hover) and (pointer: fine) {
+  html .highlight-index a:hover .highlight-index-go {
+    transform: translateX(4px);
+  }
 }
 
 @media (max-width: 560px) {
@@ -2489,52 +2448,10 @@ html .highlight-index a:hover .highlight-index-go {
   }
 }
 
-/* --- motion: one entrance, no per-card reveals -------------------------- */
-html.js [data-reveal],
-html.js [data-reveal-group] > *,
-html.js .section-heading,
-html.js .sidebar-heading,
-html.js .gallery-grid figure,
-html.js .campaign-card,
-html.js .section-heading .section-number,
-html.js .sidebar-heading > span {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-html.js .section-body,
-html.js .field-section-body {
-  border-left-color: var(--line);
-}
-
-html.js .section-body::before,
-html.js .field-section-body::before {
-  display: none;
-}
-
-html.js .timeline-item::before,
-html.js .timeline.is-visible .timeline-item::before {
-  transform: translateX(-50%);
-  transition: none;
-}
-
-html.js .identity > *,
-html.js .contact-panel,
-html.js .field-masthead-inner > * {
-  animation: none;
-}
-
+/* --- motion: one entrance ---------------------------------------------- */
 html.js main {
-  animation: rise var(--dur-enter) var(--ease) backwards;
+  animation: rise var(--dur-enter) var(--ease-out-strong) backwards;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html.js main {
-    animation: none;
-  }
-}
-
 
 @media print {
   @page {
@@ -2618,6 +2535,7 @@ html.js main {
   .skip-link,
   .site-nav,
   .hero-controls,
+  .hero-index,
   .slide:not(.is-active),
   .masthead-pattern,
   .section-action,
@@ -2825,6 +2743,415 @@ html.js main {
    The home page printed as a CV:
    the carousel collapses to a plain name block, pictures drop out.
    ========================================================================== */
+
+/* ==========================================================================
+   Touch and feedback
+   Press states respond the moment a finger lands. Hover lives behind a
+   pointer query, so nothing sticks after a tap.
+   ========================================================================== */
+.hero-tag,
+.theme-toggle,
+.menu-toggle,
+.share-bar-links a,
+.share-bar-links button {
+  transition-property: transform, background-color, color, border-color;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out-strong);
+}
+
+.hero-tag:active,
+.theme-toggle:active,
+.menu-toggle:active,
+.share-bar-links a:active,
+.share-bar-links button:active {
+  transform: scale(0.97);
+}
+
+html .highlight-index a:active,
+html .highlight-card:active,
+html .campaign-card:active,
+html .field-links > a:not(.all-fieldwork):active,
+html .profile-link-grid a:active {
+  background-color: var(--panel);
+}
+
+/* Phone menu: arrives with a short drop, leaves at once. */
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes menu-fade {
+  from { opacity: 0; }
+}
+
+@media (max-width: 960px) {
+  html.js .site-nav.is-open .nav-links {
+    animation: menu-in 180ms var(--ease-out-strong);
+  }
+}
+
+/* Carousel: the dotted line fills until the next slide. */
+.hero-tag-dots {
+  position: relative;
+}
+
+.hero-tag-fill {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  border-top: 1px solid #fff;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.hero-tag-fill.is-running {
+  animation: hero-progress 7000ms linear forwards;
+}
+
+.hero.is-held .hero-tag-fill {
+  animation-play-state: paused;
+}
+
+@keyframes hero-progress {
+  to { transform: scaleX(1); }
+}
+
+/* Theme switch crossfades the whole page. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tag-fill {
+    display: none;
+  }
+
+  html.js .site-nav.is-open .nav-links {
+    animation: menu-fade 150ms ease !important;
+  }
+
+  .hero-tag:active,
+  .theme-toggle:active,
+  .menu-toggle:active,
+  .share-bar-links a:active,
+  .share-bar-links button:active {
+    transform: none;
+  }
+}
+
+
+html .field-masthead h1,
+html .slide-title,
+html .f1-event-name {
+  font-family: "Montserrat", "Montserrat Display Fallback", sans-serif;
+}
+
+
+/* ==========================================================================
+   Critique fixes (home page)
+   ========================================================================== */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* F27: the skip link keeps its colour on hover. */
+.skip-link:hover {
+  color: var(--paper);
+}
+
+/* F3: the slide count reads as "01 / 07". */
+.slide-num small {
+  margin-left: 0.15em;
+  font-size: 0.45em;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.hero-tag-next {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* F6: one treatment for both arrows; next carries the colour. */
+html .hero-arrow-prev {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+html .hero-arrow-next {
+  background: var(--brand);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html .hero-arrow-prev:hover {
+    border-color: var(--ink);
+    background: var(--panel);
+  }
+
+  html .hero-arrow-next:hover {
+    background-color: color-mix(in srgb, var(--brand), #000 12%);
+  }
+}
+
+.hero.is-stopped .hero-tag-fill {
+  display: none;
+}
+
+/* F4: an index of the seven cover stories. */
+.hero-index {
+  margin-top: var(--sp-9);
+}
+
+.hero-tag-label {
+  white-space: nowrap;
+}
+
+.hero-index ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-index button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: baseline;
+  gap: var(--sp-2);
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-300);
+  font-weight: 500;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.hero-index-num {
+  font-size: var(--fs-200);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-index button[aria-current="true"] {
+  border-bottom-color: var(--brand);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-index button:hover {
+    color: var(--ink);
+  }
+}
+
+html:not(.js) .hero-index {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .hero-index {
+    margin-top: var(--sp-5);
+  }
+
+  .hero-index ol {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: var(--sp-1);
+    scrollbar-width: none;
+  }
+
+  .hero-index li {
+    flex: 0 0 auto;
+  }
+}
+
+/* F7: a soft neutral shade at the top of each picture keeps the title legible. */
+.slide-media::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(12, 12, 12, 0.32), rgba(12, 12, 12, 0) 48%);
+  content: "";
+  pointer-events: none;
+}
+
+/* F8: the intro line reads at body size. */
+html .slide-lede {
+  color: var(--ink-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+html .slide-facts dd {
+  font-size: 0.9375rem;
+}
+
+/* F26: no text below 13px. */
+html .compact-list span,
+html .availability,
+html .compact-dashes li,
+html .year-list li,
+html .skill-groups p {
+  font-size: var(--fs-300);
+}
+
+/* F28: no one-word last lines. */
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+/* F23: headings without the index numbers. */
+html .section-heading,
+html .sidebar-heading {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html .section-heading-with-action {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+html .section-action {
+  grid-column: auto;
+}
+
+/* F10: the short courses fold away. */
+.more-courses summary {
+  min-height: 40px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: var(--fs-300);
+  font-weight: 600;
+}
+
+.more-courses[open] summary {
+  margin-bottom: var(--sp-2);
+}
+
+/* F20: one rule for action links: ink, crimson on hover. */
+html .field-links small,
+html .all-fieldwork {
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html .field-links > a:hover small,
+  html .all-fieldwork:hover {
+    color: var(--accent);
+  }
+}
+
+/* F16: on phones, profile links and right to work sit with the profile. */
+.profile-quick {
+  display: none;
+}
+
+@media (max-width: 920px) {
+  .profile-quick {
+    display: block;
+    margin-top: var(--sp-5);
+  }
+
+  .profile-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-5);
+    margin-bottom: var(--sp-3);
+  }
+
+  .profile-quick-links a {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    color: var(--ink);
+    font-size: var(--fs-300);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+}
+
+/* F15: the profiles block stays in view as the main column runs on. */
+@media (min-width: 921px) {
+  html .resume-sidebar .profile-links {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+/* F21, F25: footer contact and profiles. */
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  align-items: center;
+  margin: 0;
+}
+
+.footer-copy {
+  display: inline-grid;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-300);
+  font-weight: 600;
+  transition: transform 160ms var(--ease-out-strong), border-color 150ms var(--ease);
+}
+
+.footer-copy:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-copy:hover {
+    border-color: var(--ink);
+  }
+}
+
+.footer-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  margin: var(--sp-3) 0 0;
+}
+
+.footer-profiles a {
+  color: var(--muted);
+  font-size: var(--fs-300);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-profiles a:hover {
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pause {
+    display: none;
+  }
+}
+
+
 @media print {
   .hero {
     padding: 0 0 5mm;
@@ -2951,5 +3278,136 @@ html.js main {
   .site-footer .footer-email,
   .site-footer .footer-meta p {
     color: #111;
+  }
+}
+
+
+/* ==========================================================================
+   Critique fixes, round two (home page)
+   ========================================================================== */
+
+/* The title is drawn again in white where it crosses the picture. script.js
+   clips the copy to the picture's box, so the overlap keeps its look and the
+   name stays readable over sky and sea. */
+.slide-title {
+  position: relative;
+}
+
+.slide-title > .slide-title-light {
+  position: absolute;
+  top: 0.12em;
+  left: 0;
+  width: 100%;
+  color: #fff;
+  clip-path: inset(100%);
+  pointer-events: none;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.28);
+}
+
+@media print {
+  .slide-title-light {
+    display: none !important;
+  }
+}
+
+/* "Next:" reads at full strength on the crimson (was 3.9:1). */
+.hero-tag-next {
+  opacity: 1;
+}
+
+/* The tag fits its words: the dotted line gives way first, and a long label
+   ends with an ellipsis instead of pushing the number out of the box. */
+.hero-tag-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-tag-dots {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.hero-tag-num {
+  flex: none;
+}
+
+@media (max-width: 960px) {
+  html .hero-tag {
+    min-width: 0;
+    max-width: 100%;
+    gap: var(--sp-2);
+    padding-inline: var(--sp-4);
+  }
+}
+
+/* Reduced motion: the leaving slide's words go at once, only the picture
+   crossfades, so two titles never sit on top of each other. */
+@media (prefers-reduced-motion: reduce) {
+  .slide.is-leaving .slide-text,
+  .slide.is-leaving .slide-num {
+    visibility: hidden;
+  }
+}
+
+/* Phones: the two lead write-ups take the same compact row as the rest. */
+@media (max-width: 560px) {
+  html .highlight-card {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: var(--sp-4);
+    align-items: center;
+    padding: var(--sp-4) 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: none;
+    box-shadow: none;
+  }
+
+  html .highlight-card + .highlight-card {
+    margin-top: 0;
+  }
+
+  html .highlight-card:first-of-type {
+    border-top: 1px solid var(--line);
+  }
+
+  html .highlight-card-media {
+    width: 72px;
+    height: 56px;
+    aspect-ratio: auto;
+    overflow: hidden;
+    background: var(--panel);
+  }
+
+  html .highlight-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  html .highlight-card-body {
+    padding: 0;
+  }
+
+  html .highlight-card-kicker {
+    margin-bottom: var(--sp-1);
+    font-size: var(--fs-200);
+  }
+
+  html .highlight-card h3 {
+    margin: 0;
+    font-size: var(--fs-600);
+    line-height: 1.3;
+  }
+
+  html .highlight-card-body p:not(.highlight-card-kicker),
+  html .highlight-card-link {
+    display: none;
+  }
+
+  html .highlight-card + .highlight-index {
+    margin-top: 0;
+    border-top: 0;
   }
 }
